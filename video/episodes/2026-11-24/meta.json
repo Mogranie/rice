@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-24",
+  "label": "Day 15",
+  "title": "皮衣先生？，与我无关",
+  "beats": 5,
+  "chars": 358,
+  "script_seconds": 75.58,
+  "video_seconds": 75.6,
+  "mean_volume_db": -22.3,
+  "temp": 1.05,
+  "news": {
+    "raw": null,
+    "recall": null,
+    "selected": 0,
+    "prompt_sha": null
+  },
+  "rendered_at": "2026-11-24T15:14:24"
+}

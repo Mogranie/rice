@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-11",
+  "label": "Day 28",
+  "title": "惯性下跌，没招了",
+  "beats": 5,
+  "chars": 508,
+  "script_seconds": 101.29,
+  "video_seconds": 101.3,
+  "mean_volume_db": -22.1,
+  "temp": 1.05,
+  "news": {
+    "raw": null,
+    "recall": null,
+    "selected": 0,
+    "prompt_sha": null
+  },
+  "rendered_at": "2026-12-11T15:27:56"
+}

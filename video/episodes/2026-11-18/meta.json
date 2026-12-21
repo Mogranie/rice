@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-18",
+  "label": "Day 11",
+  "title": "空仓的一天",
+  "beats": 7,
+  "chars": 654,
+  "script_seconds": 141.03,
+  "video_seconds": 141.03,
+  "mean_volume_db": -22.3,
+  "temp": 1.05,
+  "news": {
+    "raw": null,
+    "recall": null,
+    "selected": 0,
+    "prompt_sha": null
+  },
+  "rendered_at": "2026-11-18T15:37:10"
+}

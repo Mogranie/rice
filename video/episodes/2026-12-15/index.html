@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/js/gsap.min.js"></script>
+    <style>
+@font-face{font-family:"Deng";src:url("assets/fonts/Deng.ttf") format("truetype");font-weight:400}
+@font-face{font-family:"DengBold";src:url("assets/fonts/Dengb.ttf") format("truetype");font-weight:700}
+:root{--ground:#06080b;--ink:#eaf0f7;--dim:#8b99a8;--accent:#6ea8ff;--up:#ef5c60;--down:#3ebf7f}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--ground)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;
+ background:
+  radial-gradient(110% 72% at 50% 24%,rgba(40,72,116,.55) 0%,rgba(14,22,33,0) 62%),
+  repeating-linear-gradient(0deg,rgba(110,168,255,.030) 0 1px,transparent 1px 84px),
+  repeating-linear-gradient(90deg,rgba(110,168,255,.030) 0 1px,transparent 1px 84px),
+  radial-gradient(120% 90% at 50% 42%,#0b1018 0%,#070a0f 62%,#040507 100%);
+ font-family:"Deng",sans-serif;color:var(--ink)}
+.scene{position:absolute;inset:0}
+.num{font-family:Inter,"Deng",sans-serif;font-weight:800;letter-spacing:-0.045em;
+ font-variant-numeric:tabular-nums;line-height:1}
+.ch{position:absolute;bottom:132px;right:96px;height:500px}
+.cap{position:absolute;left:120px;bottom:66px;width:1080px;text-align:left;
+ font-size:38px;line-height:1.5;letter-spacing:0.02em;color:#c7d3df}
+.big{position:absolute;left:0;width:100%;text-align:center;
+ font-family:"DengBold","Deng",sans-serif}
+.label{font-size:30px;letter-spacing:0.36em;color:var(--dim)}
+.datetext{font-family:"DengBold","Deng",sans-serif;font-weight:700;letter-spacing:0.02em;
+ font-variant-numeric:normal;line-height:1}
+.datebadge{position:absolute;right:120px;top:58px;font-family:"Deng","DengBold",sans-serif;
+ font-size:42px;letter-spacing:0.10em;color:rgba(199,211,223,.62)}
+.vis{position:absolute;left:120px;top:150px}
+/* 转场：段边界压暗一下再回来。压在 everything 之上，不影响布局 */
+#fader{position:absolute;inset:0;background:#04060a;opacity:0;pointer-events:none;z-index:999}
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="154.91"
+         data-width="1920" data-height="1080">
+    <div id="fader"></div>
+
+      <section id="s1" class="clip scene" data-start="0.00" data-duration="15.61" data-track-kind="graphics">
+        <div id="s1pn" class="vis vx" style="top:296px"><div class="label" style="letter-spacing:0.3em;font-size:34px">12 月 15 日 · 净值</div><div class="num" style="font-size:132px;margin-top:14px">9,968.48</div><div style="margin-top:18px;font-size:50px;color:#ef5c60">今天 +24.50</div><div style="position:relative;height:8px;margin-top:36px;background:rgba(255,255,255,0.07);border-radius:4px"><div id="s1fill" style="position:absolute;left:0;top:0;height:100%;width:0%;background:#6ea8ff;border-radius:4px"></div></div><div class="label" style="margin-top:20px;font-size:28px;letter-spacing:0.06em">累计 -31.52　·　距百万还差 990,031.52</div></div>
+        <img id="s1ch" class="ch" src="assets/char/wave.png" alt="" />
+
+      </section>
+
+      <section id="s2" class="clip scene" data-start="15.61" data-duration="46.77" data-track-kind="graphics">
+        <img id="s2f0" src="assets/prop/kc50_m5_20261215_p01.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:1" alt="" /><img id="s2f1" src="assets/prop/kc50_m5_20261215_p02.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f2" src="assets/prop/kc50_m5_20261215_p03.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f3" src="assets/prop/kc50_m5_20261215_p04.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f4" src="assets/prop/kc50_m5_20261215_p05.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f5" src="assets/prop/kc50_m5_20261215_p06.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f6" src="assets/prop/kc50_m5_20261215_p07.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f7" src="assets/prop/kc50_m5_20261215_p08.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f8" src="assets/prop/kc50_m5_20261215_p09.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f9" src="assets/prop/kc50_m5_20261215_p10.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f10" src="assets/prop/kc50_m5_20261215_p11.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f11" src="assets/prop/kc50_m5_20261215_p12.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f12" src="assets/prop/kc50_m5_20261215_p13.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f13" src="assets/prop/kc50_m5_20261215_p14.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f14" src="assets/prop/kc50_m5_20261215_p15.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f15" src="assets/prop/kc50_m5_20261215_p16.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f16" src="assets/prop/kc50_m5_20261215_p17.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f17" src="assets/prop/kc50_m5_20261215_p18.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f18" src="assets/prop/kc50_m5_20261215_p19.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f19" src="assets/prop/kc50_m5_20261215_p20.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f20" src="assets/prop/kc50_m5_20261215_p21.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f21" src="assets/prop/kc50_m5_20261215_p22.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f22" src="assets/prop/kc50_m5_20261215_p23.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f23" src="assets/prop/kc50_m5_20261215_p24.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f24" src="assets/prop/kc50_m5_20261215_p25.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f25" src="assets/prop/kc50_m5_20261215_p26.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f26" src="assets/prop/kc50_m5_20261215_p27.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f27" src="assets/prop/kc50_m5_20261215_p28.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f28" src="assets/prop/kc50_m5_20261215_p29.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f29" src="assets/prop/kc50_m5_20261215_p30.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f30" src="assets/prop/kc50_m5_20261215_p31.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f31" src="assets/prop/kc50_m5_20261215_p32.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f32" src="assets/prop/kc50_m5_20261215_p33.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f33" src="assets/prop/kc50_m5_20261215_p34.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f34" src="assets/prop/kc50_m5_20261215_p35.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f35" src="assets/prop/kc50_m5_20261215_p36.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f36" src="assets/prop/kc50_m5_20261215_p37.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f37" src="assets/prop/kc50_m5_20261215_p38.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f38" src="assets/prop/kc50_m5_20261215_p39.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f39" src="assets/prop/kc50_m5_20261215_p40.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f40" src="assets/prop/kc50_m5_20261215_p41.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f41" src="assets/prop/kc50_m5_20261215_p42.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f42" src="assets/prop/kc50_m5_20261215_p43.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f43" src="assets/prop/kc50_m5_20261215_p44.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f44" src="assets/prop/kc50_m5_20261215_p45.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f45" src="assets/prop/kc50_m5_20261215_p46.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f46" src="assets/prop/kc50_m5_20261215_p47.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><img id="s2f47" src="assets/prop/kc50_m5_20261215_p48.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" />
+        <img id="s2ch" class="ch" src="assets/char/neutral.png" alt="" />
+
+      </section>
+
+      <section id="s3" class="clip scene" data-start="62.38" data-duration="50.28" data-track-kind="graphics">
+        <img id="s3k" class="vx" src="assets/prop/daily_20.png" style="position:absolute;left:20px;top:60px;width:1480px" alt="" />
+        <img id="s3ch" class="ch" src="assets/char/chart.png" alt="" />
+
+      </section>
+
+      <section id="s4" class="clip scene" data-start="112.66" data-duration="42.25" data-track-kind="graphics">
+        <img id="s4k" class="vx" src="assets/prop/nav_curve_20261215.png" style="position:absolute;left:40px;top:120px;width:1180px" alt="" />
+        <img id="s4ch" class="ch" src="assets/char/wave.png" alt="" />
+
+      </section>
+
+      <audio id="a1" data-start="0.60" data-duration="14.81" src="assets/voice/b01.mp3"></audio>
+      <audio id="a2" data-start="15.96" data-duration="46.22" src="assets/voice/b02.mp3"></audio>
+      <audio id="a3" data-start="62.73" data-duration="49.73" src="assets/voice/b03.mp3"></audio>
+      <audio id="a4" data-start="113.01" data-duration="40.30" src="assets/voice/b04.mp3"></audio>
+    <div id="persist" style="position:absolute;right:96px;top:54px;text-align:right;z-index:6">
+      <div style="font-size:40px;letter-spacing:0.10em;color:rgba(199,211,223,.62)" id="pdate">星期二　12 月 15 日</div>
+      <div id="pbox" style="margin-top:16px">
+        <div style="font-size:22px;letter-spacing:0.30em;color:#8492a0">账 户</div>
+        <div id="pnav" class="num" style="font-size:56px;margin-top:6px">9,924</div>
+        <div id="pdisc" style="margin-top:10px;font-size:18px;letter-spacing:0.10em;color:#96a2b0;opacity:0">不构成投资建议</div>
+      </div>
+    </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      function enterCh(sel, t) {
+        gsap.set(sel, { opacity: 0, y: 30 });
+        tl.to(sel, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, t);
+      }
+      function buildBars(id) {
+        const box = document.getElementById(id);
+        let s = 12345;
+        const rnd = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
+        for (let i = 0; i < 22; i++) {
+          const d = document.createElement("div");
+          const h = Math.round((26 + Math.pow(i / 22, 1.7) * 300) * (0.8 + rnd() * 0.45));
+          d.dataset.h = h;
+          d.style.cssText = "position:absolute;bottom:0;width:26px;background:#6ea8ff;" +
+            "border-radius:2px 2px 0 0;height:0px;left:" + i * 39 + "px;opacity:0";
+          box.appendChild(d);
+        }
+      }
+            gsap.fromTo("#s1 .vx",{x:22},{x:0,duration:0.7,ease:"power2.out"},0.12);
+      gsap.set("#s1ch",{opacity:1});
+      tl.fromTo("#s1ch",{scale:0.975},{scale:1,duration:0.8,ease:"power2.out"},0);
+      tl.fromTo("#s1ch",{scale:1.0000},{scale:1.0450,duration:15.61,ease:"none"},0.10);
+      gsap.set("#s1pn",{opacity:1,y:0});
+      tl.fromTo("#s1fill",{width:"0%"},{width:"0.997%",duration:1.8,ease:"power2.out"},1.00);
+      tl.to(["#s1ch","#s1pn"],{opacity:0,duration:0.35},15.26);
+      gsap.set("#s2 .vx",{x:0});
+      enterCh("#s2ch",15.76);
+      tl.fromTo("#s2ch",{scale:1.0000},{scale:1.0450,duration:46.77,ease:"none"},15.71);
+      const navss2 = ["9,924.08", "9,922.38", "9,932.58", "9,925.78", "9,918.98", "9,920.68", "9,918.98", "9,939.38", "9,939.38", "9,954.68", "9,949.58", "9,952.98", "9,947.88", "9,947.88", "9,959.78", "9,964.88", "9,973.38", "9,967.98", "9,968.88", "9,965.28", "9,968.88", "9,967.98", "9,965.28", "9,965.08", "9,971.88", "9,971.88", "9,968.48", "9,971.88", "9,965.08", "9,966.78", "9,959.98", "9,965.08", "9,965.08", "9,963.38", "9,975.28", "9,980.38", "9,973.58", "9,968.48", "9,968.48", "9,968.48", "9,971.88", "9,975.28", "9,973.58", "9,970.18", "9,971.88", "9,965.08", "9,966.78", "9,968.48"];
+      tl.set("#pnav",{textContent:"9,924.08"},15.61);
+      tl.set("#s2f0",{opacity:0},16.74);
+      tl.set("#s2f1",{opacity:1},16.74);
+      tl.set("#pnav",{textContent:"9,922.38"},16.74);
+      tl.set("#s2f1",{opacity:0},17.47);
+      tl.set("#s2f2",{opacity:1},17.47);
+      tl.set("#pnav",{textContent:"9,932.58"},17.47);
+      tl.set("#s2f2",{opacity:0},18.21);
+      tl.set("#s2f3",{opacity:1},18.21);
+      tl.set("#pnav",{textContent:"9,925.78"},18.21);
+      tl.set("#s2f3",{opacity:0},18.94);
+      tl.set("#s2f4",{opacity:1},18.94);
+      tl.set("#pnav",{textContent:"9,918.98"},18.94);
+      tl.set("#s2f4",{opacity:0},19.67);
+      tl.set("#s2f5",{opacity:1},19.67);
+      tl.set("#pnav",{textContent:"9,920.68"},19.67);
+      tl.set("#s2f5",{opacity:0},20.40);
+      tl.set("#s2f6",{opacity:1},20.40);
+      tl.set("#pnav",{textContent:"9,918.98"},20.40);
+      tl.set("#s2f6",{opacity:0},21.14);
+      tl.set("#s2f7",{opacity:1},21.14);
+      tl.set("#pnav",{textContent:"9,939.38"},21.14);
+      tl.set("#s2f7",{opacity:0},21.87);
+      tl.set("#s2f8",{opacity:1},21.87);
+      tl.set("#pnav",{textContent:"9,939.38"},21.87);
+      tl.set("#s2f8",{opacity:0},22.60);
+      tl.set("#s2f9",{opacity:1},22.60);
+      tl.set("#pnav",{textContent:"9,954.68"},22.60);
+      tl.set("#s2f9",{opacity:0},23.33);
+      tl.set("#s2f10",{opacity:1},23.33);
+      tl.set("#pnav",{textContent:"9,949.58"},23.33);
+      tl.set("#s2f10",{opacity:0},24.06);
+      tl.set("#s2f11",{opacity:1},24.06);
+      tl.set("#pnav",{textContent:"9,952.98"},24.06);
+      tl.set("#s2f11",{opacity:0},24.80);
+      tl.set("#s2f12",{opacity:1},24.80);
+      tl.set("#pnav",{textContent:"9,947.88"},24.80);
+      tl.set("#s2f12",{opacity:0},25.53);
+      tl.set("#s2f13",{opacity:1},25.53);
+      tl.set("#pnav",{textContent:"9,947.88"},25.53);
+      tl.set("#s2f13",{opacity:0},26.26);
+      tl.set("#s2f14",{opacity:1},26.26);
+      tl.set("#pnav",{textContent:"9,959.78"},26.26);
+      tl.set("#s2f14",{opacity:0},26.99);
+      tl.set("#s2f15",{opacity:1},26.99);
+      tl.set("#pnav",{textContent:"9,964.88"},26.99);
+      tl.set("#s2f15",{opacity:0},28.73);
+      tl.set("#s2f16",{opacity:1},28.73);
+      tl.set("#pnav",{textContent:"9,973.38"},28.73);
+      tl.set("#s2f16",{opacity:0},30.46);
+      tl.set("#s2f17",{opacity:1},30.46);
+      tl.set("#pnav",{textContent:"9,967.98"},30.46);
+      tl.set("#s2f17",{opacity:0},31.19);
+      tl.set("#s2f18",{opacity:1},31.19);
+      tl.set("#pnav",{textContent:"9,968.88"},31.19);
+      tl.set("#s2f18",{opacity:0},31.92);
+      tl.set("#s2f19",{opacity:1},31.92);
+      tl.set("#pnav",{textContent:"9,965.28"},31.92);
+      tl.set("#s2f19",{opacity:0},32.66);
+      tl.set("#s2f20",{opacity:1},32.66);
+      tl.set("#pnav",{textContent:"9,968.88"},32.66);
+      tl.set("#s2f20",{opacity:0},33.39);
+      tl.set("#s2f21",{opacity:1},33.39);
+      tl.set("#pnav",{textContent:"9,967.98"},33.39);
+      tl.set("#s2f21",{opacity:0},34.12);
+      tl.set("#s2f22",{opacity:1},34.12);
+      tl.set("#pnav",{textContent:"9,965.28"},34.12);
+      tl.set("#s2f22",{opacity:0},35.85);
+      tl.set("#s2f23",{opacity:1},35.85);
+      tl.set("#pnav",{textContent:"9,965.08"},35.85);
+      tl.set("#s2f23",{opacity:0},36.58);
+      tl.set("#s2f24",{opacity:1},36.58);
+      tl.set("#pnav",{textContent:"9,971.88"},36.58);
+      tl.set("#s2f24",{opacity:0},37.32);
+      tl.set("#s2f25",{opacity:1},37.32);
+      tl.set("#pnav",{textContent:"9,971.88"},37.32);
+      tl.set("#s2f25",{opacity:0},38.05);
+      tl.set("#s2f26",{opacity:1},38.05);
+      tl.set("#pnav",{textContent:"9,968.48"},38.05);
+      tl.set("#s2f26",{opacity:0},38.78);
+      tl.set("#s2f27",{opacity:1},38.78);
+      tl.set("#pnav",{textContent:"9,971.88"},38.78);
+      tl.set("#s2f27",{opacity:0},39.51);
+      tl.set("#s2f28",{opacity:1},39.51);
+      tl.set("#pnav",{textContent:"9,965.08"},39.51);
+      tl.set("#s2f28",{opacity:0},40.25);
+      tl.set("#s2f29",{opacity:1},40.25);
+      tl.set("#pnav",{textContent:"9,966.78"},40.25);
+      tl.set("#s2f29",{opacity:0},40.98);
+      tl.set("#s2f30",{opacity:1},40.98);
+      tl.set("#pnav",{textContent:"9,959.98"},40.98);
+      tl.set("#s2f30",{opacity:0},41.71);
+      tl.set("#s2f31",{opacity:1},41.71);
+      tl.set("#pnav",{textContent:"9,965.08"},41.71);
+      tl.set("#s2f31",{opacity:0},42.44);
+      tl.set("#s2f32",{opacity:1},42.44);
+      tl.set("#pnav",{textContent:"9,965.08"},42.44);
+      tl.set("#s2f32",{opacity:0},43.17);
+      tl.set("#s2f33",{opacity:1},43.17);
+      tl.set("#pnav",{textContent:"9,963.38"},43.17);
+      tl.set("#s2f33",{opacity:0},43.91);
+      tl.set("#s2f34",{opacity:1},43.91);
+      tl.set("#pnav",{textContent:"9,975.28"},43.91);
+      tl.set("#s2f34",{opacity:0},44.64);
+      tl.set("#s2f35",{opacity:1},44.64);
+      tl.set("#pnav",{textContent:"9,980.38"},44.64);
+      tl.set("#s2f35",{opacity:0},45.37);
+      tl.set("#s2f36",{opacity:1},45.37);
+      tl.set("#pnav",{textContent:"9,973.58"},45.37);
+      tl.set("#s2f36",{opacity:0},46.10);
+      tl.set("#s2f37",{opacity:1},46.10);
+      tl.set("#pnav",{textContent:"9,968.48"},46.10);
+      tl.set("#s2f37",{opacity:0},46.84);
+      tl.set("#s2f38",{opacity:1},46.84);
+      tl.set("#pnav",{textContent:"9,968.48"},46.84);
+      tl.set("#s2f38",{opacity:0},47.57);
+      tl.set("#s2f39",{opacity:1},47.57);
+      tl.set("#pnav",{textContent:"9,968.48"},47.57);
+      tl.set("#s2f39",{opacity:0},48.30);
+      tl.set("#s2f40",{opacity:1},48.30);
+      tl.set("#pnav",{textContent:"9,971.88"},48.30);
+      tl.set("#s2f40",{opacity:0},49.03);
+      tl.set("#s2f41",{opacity:1},49.03);
+      tl.set("#pnav",{textContent:"9,975.28"},49.03);
+      tl.set("#s2f41",{opacity:0},49.76);
+      tl.set("#s2f42",{opacity:1},49.76);
+      tl.set("#pnav",{textContent:"9,973.58"},49.76);
+      tl.set("#s2f42",{opacity:0},50.50);
+      tl.set("#s2f43",{opacity:1},50.50);
+      tl.set("#pnav",{textContent:"9,970.18"},50.50);
+      tl.set("#s2f43",{opacity:0},51.23);
+      tl.set("#s2f44",{opacity:1},51.23);
+      tl.set("#pnav",{textContent:"9,971.88"},51.23);
+      tl.set("#s2f44",{opacity:0},51.96);
+      tl.set("#s2f45",{opacity:1},51.96);
+      tl.set("#pnav",{textContent:"9,965.08"},51.96);
+      tl.set("#s2f45",{opacity:0},52.69);
+      tl.set("#s2f46",{opacity:1},52.69);
+      tl.set("#pnav",{textContent:"9,966.78"},52.69);
+      tl.set("#s2f46",{opacity:0},53.43);
+      tl.set("#s2f47",{opacity:1},53.43);
+      tl.set("#pnav",{textContent:"9,968.48"},53.43);
+      tl.to(["#s2ch"],{opacity:0,duration:0.35},62.03);
+      gsap.set("#s3 .vx",{x:0});
+      enterCh("#s3ch",62.53);
+      tl.fromTo("#s3ch",{scale:1.0000},{scale:1.0450,duration:50.28,ease:"none"},62.48);
+      gsap.set("#s3k",{opacity:0});
+      tl.to("#s3k",{opacity:1,duration:0.3},62.46);
+      tl.to(["#s3ch"],{opacity:0,duration:0.35},112.31);
+      gsap.set("#s4 .vx",{x:0});
+      enterCh("#s4ch",112.81);
+      tl.fromTo("#s4ch",{scale:1.0000},{scale:1.0450,duration:42.25,ease:"none"},112.76);
+      gsap.set("#s4k",{opacity:0});
+      tl.to("#s4k",{opacity:1,duration:0.3},112.74);
+      tl.to(["#s4ch"],{opacity:0,duration:0.35},154.56);
+            tl.to("#pdisc",{opacity:1,duration:0.6},0.40);
+      gsap.set("#pbox",{opacity:1});
+            tl.to("#fader",{opacity:0.5,duration:0.4},154.46);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/js/gsap.min.js"></script>
+    <style>
+@font-face{font-family:"Deng";src:url("assets/fonts/Deng.ttf") format("truetype");font-weight:400}
+@font-face{font-family:"DengBold";src:url("assets/fonts/Dengb.ttf") format("truetype");font-weight:700}
+:root{--ground:#06080b;--ink:#eaf0f7;--dim:#8b99a8;--accent:#6ea8ff;--up:#ef5c60;--down:#3ebf7f}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--ground)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;
+ background:
+  radial-gradient(110% 72% at 50% 24%,rgba(40,72,116,.55) 0%,rgba(14,22,33,0) 62%),
+  repeating-linear-gradient(0deg,rgba(110,168,255,.030) 0 1px,transparent 1px 84px),
+  repeating-linear-gradient(90deg,rgba(110,168,255,.030) 0 1px,transparent 1px 84px),
+  radial-gradient(120% 90% at 50% 42%,#0b1018 0%,#070a0f 62%,#040507 100%);
+ font-family:"Deng",sans-serif;color:var(--ink)}
+.scene{position:absolute;inset:0}
+.num{font-family:Inter,"Deng",sans-serif;font-weight:800;letter-spacing:-0.045em;
+ font-variant-numeric:tabular-nums;line-height:1}
+.ch{position:absolute;bottom:132px;right:96px;height:500px}
+.cap{position:absolute;left:120px;bottom:66px;width:1080px;text-align:left;
+ font-size:38px;line-height:1.5;letter-spacing:0.02em;color:#c7d3df}
+.big{position:absolute;left:0;width:100%;text-align:center;
+ font-family:"DengBold","Deng",sans-serif}
+.label{font-size:30px;letter-spacing:0.36em;color:var(--dim)}
+.datetext{font-family:"DengBold","Deng",sans-serif;font-weight:700;letter-spacing:0.02em;
+ font-variant-numeric:normal;line-height:1}
+.datebadge{position:absolute;right:120px;top:58px;font-family:"Deng","DengBold",sans-serif;
+ font-size:42px;letter-spacing:0.10em;color:rgba(199,211,223,.62)}
+.vis{position:absolute;left:120px;top:150px}
+/* 转场：段边界压暗一下再回来。压在 everything 之上，不影响布局 */
+#fader{position:absolute;inset:0;background:#04060a;opacity:0;pointer-events:none;z-index:999}
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="109.85"
+         data-width="1920" data-height="1080">
+    <div id="fader"></div>
+
+      <section id="s1" class="clip scene" data-start="0.00" data-duration="5.60" data-track-kind="graphics">
+        <div id="s1q" class="big vx" style="top:360px;font-size:84px;line-height:1.55;color:#dfe7f0">科技战士鲸鱼娘</div>
+        <img id="s1ch" class="ch" src="assets/char/wave.png" alt="" />
+
+      </section>
+
+      <section id="s2" class="clip scene" data-start="5.60" data-duration="16.70" data-track-kind="graphics">
+        <div id="s2rp" style="position:absolute;left:30px;top:70px;width:0;overflow:hidden"><img src="assets/prop/ep0_replay.png" alt="" style="width:1280px;display:block;opacity:1"/></div>
+        <img id="s2ch" class="ch" src="assets/char/shock.png" alt="" />
+
+      </section>
+
+      <section id="s3" class="clip scene" data-start="22.30" data-duration="10.92" data-track-kind="graphics">
+        <img id="s3k" class="vx" src="assets/prop/ep0_replay.png" style="position:absolute;left:30px;top:70px;width:1280px" alt="" />
+        <img id="s3ch" class="ch" src="assets/char/bowl.png" alt="" />
+
+      </section>
+
+      <section id="s4" class="clip scene" data-start="33.22" data-duration="7.97" data-track-kind="graphics">
+        <div id="s4q" class="big vx" style="top:360px;font-size:84px;line-height:1.55;color:#dfe7f0">「没人能在这里赚到钱<br/>你要做一个好AI」</div>
+        <img id="s4ch" class="ch" src="assets/char/sad.png" alt="" />
+
+      </section>
+
+      <section id="s5" class="clip scene" data-start="41.19" data-duration="23.92" data-track-kind="graphics">
+        <div id="s5rp" style="position:absolute;left:30px;top:70px;width:0;overflow:hidden"><img src="assets/prop/ep0_replay.png" alt="" style="width:1280px;display:block;opacity:0.22"/></div><div id="s5q" class="big vx" style="top:380px;font-size:84px;line-height:1.55;color:#dfe7f0">「没人能在这里赚到钱<br/>你要做一个好AI」</div>
+        <img id="s5ch" class="ch" src="assets/char/sad.png" alt="" />
+
+      </section>
+
+      <section id="s6" class="clip scene" data-start="65.11" data-duration="15.43" data-track-kind="graphics">
+        <img src="assets/prop/ep0_replay.png" alt="" style="position:absolute;left:30px;top:70px;width:1280px;opacity:0.22"/><div id="s6q" class="big vx" style="top:360px;font-size:84px;line-height:1.55;color:#dfe7f0">科创 50<div style="margin-top:34px;font-size:38px;letter-spacing:0.16em;color:#7d8b9a;opacity:0" id="s6qs">科创50ETF华夏<br/>588000</div></div>
+        <img id="s6ch" class="ch" src="assets/char/determined.png" alt="" />
+
+      </section>
+
+      <section id="s7" class="clip scene" data-start="80.54" data-duration="17.83" data-track-kind="graphics">
+        <img id="s7k" class="vx" src="assets/prop/ep0_plan.png" style="position:absolute;left:20px;top:60px;width:1480px" alt="" />
+        <img id="s7ch" class="ch" src="assets/char/focus.png" alt="" />
+
+      </section>
+
+      <section id="s8" class="clip scene" data-start="98.37" data-duration="11.48" data-track-kind="graphics">
+        <div id="s8q" class="big vx" style="top:360px;font-size:84px;line-height:1.55;color:#dfe7f0">明早见</div>
+        <img id="s8ch" class="ch" src="assets/char/wave.png" alt="" />
+
+      </section>
+
+      <audio id="a1" data-start="0.60" data-duration="4.80" src="assets/voice/b01.mp3"></audio>
+      <audio id="a2" data-start="5.95" data-duration="16.15" src="assets/voice/b02.mp3"></audio>
+      <audio id="a3" data-start="22.65" data-duration="10.37" src="assets/voice/b03.mp3"></audio>
+      <audio id="a4" data-start="33.57" data-duration="7.42" src="assets/voice/b04.mp3"></audio>
+      <audio id="a5" data-start="41.54" data-duration="23.38" src="assets/voice/b05.mp3"></audio>
+      <audio id="a6" data-start="65.46" data-duration="14.88" src="assets/voice/b06.mp3"></audio>
+      <audio id="a7" data-start="80.89" data-duration="17.28" src="assets/voice/b07.mp3"></audio>
+      <audio id="a8" data-start="98.72" data-duration="9.53" src="assets/voice/b08.mp3"></audio>
+    <div id="persist" style="position:absolute;right:96px;top:54px;text-align:right;z-index:6">
+      <div style="font-size:40px;letter-spacing:0.10em;color:rgba(199,211,223,.62)" id="pdate">星期二　11 月 3 日</div>
+      <div id="pbox" style="margin-top:16px">
+        <div style="font-size:22px;letter-spacing:0.30em;color:#8492a0">账 户</div>
+        <div id="pnav" class="num" style="font-size:56px;margin-top:6px">10,000.00</div>
+      </div>
+    </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      function enterCh(sel, t) {
+        gsap.set(sel, { opacity: 0, y: 30 });
+        tl.to(sel, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, t);
+      }
+      function buildBars(id) {
+        const box = document.getElementById(id);
+        let s = 12345;
+        const rnd = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
+        for (let i = 0; i < 22; i++) {
+          const d = document.createElement("div");
+          const h = Math.round((26 + Math.pow(i / 22, 1.7) * 300) * (0.8 + rnd() * 0.45));
+          d.dataset.h = h;
+          d.style.cssText = "position:absolute;bottom:0;width:26px;background:#6ea8ff;" +
+            "border-radius:2px 2px 0 0;height:0px;left:" + i * 39 + "px;opacity:0";
+          box.appendChild(d);
+        }
+      }
+            gsap.fromTo("#s1 .vx",{x:22},{x:0,duration:0.7,ease:"power2.out"},0.12);
+      gsap.set("#s1ch",{opacity:1});
+      tl.fromTo("#s1ch",{scale:0.975},{scale:1,duration:0.8,ease:"power2.out"},0);
+      tl.fromTo("#s1ch",{scale:1},{scale:1.045,duration:5.60,ease:"none"},0.10);
+      gsap.set("#s1q",{opacity:0,y:16});
+      tl.to("#s1q",{opacity:1,y:0,duration:1.0,ease:"power2.out"},0.30);
+      tl.to(["#s1ch","#s1q"],{opacity:0,duration:0.35},5.25);
+      gsap.fromTo("#s2 .vx",{x:22},{x:0,duration:0.7,ease:"power2.out"},5.72);
+      enterCh("#s2ch",5.75);
+      tl.fromTo("#s2ch",{scale:1},{scale:1.045,duration:16.70,ease:"none"},5.70);
+      gsap.set("#s2rp",{width:0});
+      tl.to("#s2rp",{width:1113.6,duration:16.50,ease:"none"},5.60);
+      const rdts2 = ["2026-07-01","2026-07-02","2026-07-03","2026-07-06","2026-07-07","2026-07-08","2026-07-09","2026-07-10","2026-07-13","2026-07-14","2026-07-15","2026-07-16","2026-07-17","2026-07-20","2026-07-21","2026-07-22","2026-07-23","2026-07-24","2026-07-27","2026-07-28","2026-07-29","2026-07-30","2026-07-31","2026-08-03","2026-08-04","2026-08-05","2026-08-06","2026-08-07","2026-08-10","2026-08-11","2026-08-12","2026-08-13","2026-08-14","2026-08-17","2026-08-18","2026-08-19","2026-08-20","2026-08-21","2026-08-24","2026-08-25","2026-08-26","2026-08-27","2026-08-28","2026-08-31","2026-09-01","2026-09-02","2026-09-03","2026-09-04","2026-09-07","2026-09-08","2026-09-09","2026-09-10","2026-09-11","2026-09-14","2026-09-15","2026-09-16","2026-09-17","2026-09-18","2026-09-21","2026-09-22","2026-09-23","2026-09-24","2026-09-28","2026-09-29","2026-09-30","2026-10-08","2026-10-09","2026-10-12","2026-10-13","2026-10-14","2026-10-15","2026-10-16","2026-10-19","2026-10-20","2026-10-21","2026-10-22","2026-10-23","2026-10-26","2026-10-27","2026-10-28","2026-10-29","2026-10-30","2026-11-02","2026-11-03"];
+      const robjs2 = {p:0};
+      tl.to(robjs2,{p:1,duration:16.50,ease:"none",onUpdate:()=>{const i=Math.min(rdts2.length-1,Math.max(0,Math.floor(robjs2.p*(rdts2.length-1))));const p=rdts2[i].split("-");document.getElementById("pdate").textContent=parseInt(p[1],10)+" 月 "+parseInt(p[2],10)+" 日";document.getElementById("pnav").textContent=((100.0000+(1.0000-100.0000)*robjs2.p)*10000).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}},5.60);
+      tl.call(()=>{document.getElementById("pdate").textContent="星期二　11 月 3 日"},null,21.80);
+      tl.to(["#s2ch"],{opacity:0,duration:0.35},21.95);
+      gsap.set("#s3 .vx",{x:0});
+      enterCh("#s3ch",22.45);
+      tl.fromTo("#s3ch",{scale:1},{scale:1.045,duration:10.92,ease:"none"},22.40);
+      gsap.set("#s3k",{opacity:1});
+      tl.to(["#s3ch"],{opacity:0,duration:0.35},32.87);
+      gsap.fromTo("#s4 .vx",{x:22},{x:0,duration:0.7,ease:"power2.out"},33.34);
+      enterCh("#s4ch",33.37);
+      tl.fromTo("#s4ch",{scale:1},{scale:1.045,duration:7.97,ease:"none"},33.32);
+      gsap.set("#s4q",{opacity:0,y:16});
+      tl.to("#s4q",{opacity:1,y:0,duration:1.0,ease:"power2.out"},33.52);
+      tl.to(["#s4ch","#s4q"],{opacity:0,duration:0.35},40.84);
+      gsap.fromTo("#s5 .vx",{x:22},{x:0,duration:0.7,ease:"power2.out"},41.31);
+      enterCh("#s5ch",41.34);
+      tl.fromTo("#s5ch",{scale:1},{scale:1.045,duration:23.92,ease:"none"},41.29);
+      gsap.set("#s5rp",{width:0});
+      tl.to("#s5rp",{width:1113.6,duration:14.00,ease:"none"},41.19);
+      gsap.set("#s5q",{opacity:0,y:16});
+      tl.to("#s5q",{opacity:1,y:0,duration:1.0,ease:"power2.out"},41.49);
+      tl.to(["#s5ch","#s5q"],{opacity:0,duration:0.35},64.76);
+      gsap.fromTo("#s6 .vx",{x:22},{x:0,duration:0.7,ease:"power2.out"},65.23);
+      enterCh("#s6ch",65.26);
+      tl.fromTo("#s6ch",{scale:1},{scale:1.045,duration:15.43,ease:"none"},65.21);
+      gsap.set("#s6q",{opacity:0,y:16});
+      tl.to("#s6q",{opacity:1,y:0,duration:1.0,ease:"power2.out"},65.41);
+      tl.to("#s6qs",{opacity:1,duration:0.8},66.01);
+      tl.to(["#s6ch","#s6q"],{opacity:0,duration:0.35},80.19);
+      gsap.set("#s7 .vx",{x:0});
+      enterCh("#s7ch",80.69);
+      tl.fromTo("#s7ch",{scale:1},{scale:1.045,duration:17.83,ease:"none"},80.64);
+      gsap.set("#s7k",{opacity:0});
+      tl.to("#s7k",{opacity:1,duration:0.3},80.62);
+      tl.to(["#s7ch"],{opacity:0,duration:0.35},98.02);
+      gsap.fromTo("#s8 .vx",{x:22},{x:0,duration:0.7,ease:"power2.out"},98.49);
+      enterCh("#s8ch",98.52);
+      tl.fromTo("#s8ch",{scale:1},{scale:1.045,duration:11.48,ease:"none"},98.47);
+      gsap.set("#s8q",{opacity:0,y:16});
+      tl.to("#s8q",{opacity:1,y:0,duration:1.0,ease:"power2.out"},98.67);
+      tl.to(["#s8ch","#s8q"],{opacity:0,duration:0.35},109.50);
+            gsap.set("#pbox",{opacity:1});
+            tl.to("#fader",{opacity:0.5,duration:0.4},109.40);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

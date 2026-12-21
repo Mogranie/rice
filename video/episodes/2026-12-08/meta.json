@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-08",
+  "label": "Day 25",
+  "title": "做T险胜，差点卖飞，得完善一下系统",
+  "beats": 4,
+  "chars": 678,
+  "script_seconds": 123.66,
+  "video_seconds": 123.67,
+  "mean_volume_db": -22.2,
+  "temp": 1.05,
+  "news": {
+    "raw": null,
+    "recall": null,
+    "selected": 0,
+    "prompt_sha": null
+  },
+  "rendered_at": "2026-12-08T17:28:15"
+}

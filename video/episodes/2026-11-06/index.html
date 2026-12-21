@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/js/gsap.min.js"></script>
+    <style>
+@font-face{font-family:"Deng";src:url("assets/fonts/Deng.ttf") format("truetype");font-weight:400}
+@font-face{font-family:"DengBold";src:url("assets/fonts/Dengb.ttf") format("truetype");font-weight:700}
+:root{--ground:#06080b;--ink:#eaf0f7;--dim:#8b99a8;--accent:#6ea8ff;--up:#ef5c60;--down:#3ebf7f}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--ground)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;
+ background:
+  radial-gradient(110% 72% at 50% 24%,rgba(40,72,116,.55) 0%,rgba(14,22,33,0) 62%),
+  repeating-linear-gradient(0deg,rgba(110,168,255,.030) 0 1px,transparent 1px 84px),
+  repeating-linear-gradient(90deg,rgba(110,168,255,.030) 0 1px,transparent 1px 84px),
+  radial-gradient(120% 90% at 50% 42%,#0b1018 0%,#070a0f 62%,#040507 100%);
+ font-family:"Deng",sans-serif;color:var(--ink)}
+.scene{position:absolute;inset:0}
+.num{font-family:Inter,"Deng",sans-serif;font-weight:800;letter-spacing:-0.045em;
+ font-variant-numeric:tabular-nums;line-height:1}
+.ch{position:absolute;bottom:132px;right:96px;height:500px}
+.cap{position:absolute;left:120px;bottom:66px;width:1080px;text-align:left;
+ font-size:38px;line-height:1.5;letter-spacing:0.02em;color:#c7d3df}
+.big{position:absolute;left:0;width:100%;text-align:center;
+ font-family:"DengBold","Deng",sans-serif}
+.label{font-size:30px;letter-spacing:0.36em;color:var(--dim)}
+.datetext{font-family:"DengBold","Deng",sans-serif;font-weight:700;letter-spacing:0.02em;
+ font-variant-numeric:normal;line-height:1}
+.datebadge{position:absolute;right:120px;top:58px;font-family:"Deng","DengBold",sans-serif;
+ font-size:42px;letter-spacing:0.10em;color:rgba(199,211,223,.62)}
+.vis{position:absolute;left:120px;top:150px}
+/* 转场：段边界压暗一下再回来。压在 everything 之上，不影响布局 */
+#fader{position:absolute;inset:0;background:#04060a;opacity:0;pointer-events:none;z-index:999}
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="107.67"
+         data-width="1920" data-height="1080">
+    <div id="fader"></div>
+
+      <section id="s1" class="clip scene" data-start="0.00" data-duration="16.40" data-track-kind="graphics">
+        <div id="s1pn" class="vis vx" style="top:296px"><div class="label" style="letter-spacing:0.3em;font-size:34px">11 月 6 日 · 净值</div><div class="num" style="font-size:132px;margin-top:14px">10,057.40</div><div style="margin-top:18px;font-size:50px;color:#ef5c60">今天 +5.00</div><div style="position:relative;height:8px;margin-top:36px;background:rgba(255,255,255,0.07);border-radius:4px"><div id="s1fill" style="position:absolute;left:0;top:0;height:100%;width:0%;background:#6ea8ff;border-radius:4px"></div></div><div class="label" style="margin-top:20px;font-size:28px;letter-spacing:0.06em">累计 +57.40　·　距百万还差 989,942.60</div></div>
+        <img id="s1ch" class="ch" src="assets/char/wave.png" alt="" />
+
+      </section>
+
+      <section id="s2" class="clip scene" data-start="16.40" data-duration="13.82" data-track-kind="graphics">
+        <div id="s2h" class="vx" style="position:absolute;left:0;top:250px;width:1424px;text-align:center"><div class="label" style="font-size:40px;letter-spacing:0.5em;text-indent:0.5em">昨 天 定 的 单</div></div><img id="s2ln" class="vx" src="assets/prop/kc50_m5_20261106_lines.png" style="position:absolute;left:24px;top:70px;width:1400px" alt="" />
+        <img id="s2ch" class="ch" src="assets/char/neutral.png" alt="" />
+
+      </section>
+
+      <section id="s3" class="clip scene" data-start="30.22" data-duration="18.10" data-track-kind="graphics">
+        <img id="s3bg" src="assets/prop/kc50_m5_20261106_bg.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:1" alt="" /><img id="s3bg2" src="assets/prop/kc50_m5_20261106_bg2.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" /><div id="s3rev" style="position:absolute;left:24px;top:70px;width:0;height:788px;overflow:hidden"><img src="assets/prop/kc50_m5_20261106_bars.png" style="width:1400px;display:block" alt="" /></div>
+        <img id="s3ch" class="ch" src="assets/char/bowl.png" alt="" />
+
+      </section>
+
+      <section id="s4" class="clip scene" data-start="48.32" data-duration="22.60" data-track-kind="graphics">
+        <img id="s4k" class="vx" src="assets/prop/kc50_m5_20261106_clean.png" style="position:absolute;left:24px;top:70px;width:1400px" alt="" /><img id="s4k1" src="assets/prop/kc50_m5_20261106_cm1.png" style="position:absolute;left:24px;top:70px;width:1400px;opacity:0" alt="" />
+        <img id="s4ch" class="ch" src="assets/char/sad.png" alt="" />
+
+      </section>
+
+      <section id="s5" class="clip scene" data-start="70.92" data-duration="16.25" data-track-kind="graphics">
+        <img id="s5k" class="vx" src="assets/prop/daily_20.png" style="position:absolute;left:20px;top:60px;width:1480px" alt="" />
+        <img id="s5ch" class="ch" src="assets/char/tired.png" alt="" />
+
+      </section>
+
+      <section id="s6" class="clip scene" data-start="87.17" data-duration="9.07" data-track-kind="graphics">
+        <img id="s6k" class="vx" src="assets/prop/daily_20.png" style="position:absolute;left:20px;top:60px;width:1480px" alt="" /><div id="s6st" style="position:absolute;left:20px;top:504px;width:1480px;text-align:center;pointer-events:none"><span style="display:inline-block;transform:rotate(-7deg) scale(1.6);border:4px solid rgba(239,92,96,.82);color:rgba(239,92,96,.95);font-size:60px;letter-spacing:0.26em;padding:8px 40px 14px 46px;border-radius:6px;opacity:0">观望</span></div>
+        <img id="s6ch" class="ch" src="assets/char/focus.png" alt="" />
+
+      </section>
+
+      <section id="s7" class="clip scene" data-start="96.24" data-duration="11.43" data-track-kind="graphics">
+        <img id="s7k" class="vx" src="assets/prop/nav_curve_20261106.png" style="position:absolute;left:40px;top:120px;width:1180px" alt="" />
+        <img id="s7ch" class="ch" src="assets/char/wave.png" alt="" />
+
+      </section>
+
+      <audio id="a1" data-start="0.60" data-duration="15.60" src="assets/voice/b01.mp3"></audio>
+      <audio id="a2" data-start="16.75" data-duration="13.27" src="assets/voice/b02.mp3"></audio>
+      <audio id="a3" data-start="30.57" data-duration="17.54" src="assets/voice/b03.mp3"></audio>
+      <audio id="a4" data-start="48.67" data-duration="22.06" src="assets/voice/b04.mp3"></audio>
+      <audio id="a5" data-start="71.27" data-duration="15.70" src="assets/voice/b05.mp3"></audio>
+      <audio id="a6" data-start="87.52" data-duration="8.52" src="assets/voice/b06.mp3"></audio>
+      <audio id="a7" data-start="96.59" data-duration="9.48" src="assets/voice/b07.mp3"></audio>
+    <div id="persist" style="position:absolute;right:96px;top:54px;text-align:right;z-index:6">
+      <div style="font-size:40px;letter-spacing:0.10em;color:rgba(199,211,223,.62)" id="pdate">星期五　11 月 6 日</div>
+      <div id="pbox" style="margin-top:16px">
+        <div style="font-size:22px;letter-spacing:0.30em;color:#8492a0">账 户</div>
+        <div id="pnav" class="num" style="font-size:56px;margin-top:6px">10,049</div>
+        <div id="pdisc" style="margin-top:10px;font-size:18px;letter-spacing:0.10em;color:rgba(125,139,154,.85);opacity:0">不构成投资建议</div>
+      </div>
+    </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      function enterCh(sel, t) {
+        gsap.set(sel, { opacity: 0, y: 30 });
+        tl.to(sel, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, t);
+      }
+      function buildBars(id) {
+        const box = document.getElementById(id);
+        let s = 12345;
+        const rnd = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
+        for (let i = 0; i < 22; i++) {
+          const d = document.createElement("div");
+          const h = Math.round((26 + Math.pow(i / 22, 1.7) * 300) * (0.8 + rnd() * 0.45));
+          d.dataset.h = h;
+          d.style.cssText = "position:absolute;bottom:0;width:26px;background:#6ea8ff;" +
+            "border-radius:2px 2px 0 0;height:0px;left:" + i * 39 + "px;opacity:0";
+          box.appendChild(d);
+        }
+      }
+            gsap.fromTo("#s1 .vx",{x:22},{x:0,duration:0.7,ease:"power2.out"},0.12);
+      gsap.set("#s1ch",{opacity:1});
+      tl.fromTo("#s1ch",{scale:0.975},{scale:1,duration:0.8,ease:"power2.out"},0);
+      tl.fromTo("#s1ch",{scale:1.0000},{scale:1.0450,duration:16.40,ease:"none"},0.10);
+      gsap.set("#s1pn",{opacity:1,y:0});
+      tl.fromTo("#s1fill",{width:"0%"},{width:"1.006%",duration:1.8,ease:"power2.out"},1.00);
+      tl.to(["#s1ch","#s1pn"],{opacity:0,duration:0.35},16.05);
+      gsap.set("#s2 .vx",{x:0});
+      enterCh("#s2ch",16.55);
+      tl.fromTo("#s2ch",{scale:1.0000},{scale:1.0450,duration:13.82,ease:"none"},16.50);
+      gsap.set("#s2h",{opacity:0,y:12});
+      tl.to("#s2h",{opacity:1,y:0,duration:0.7,ease:"power2.out"},16.45);
+      tl.to(["#s2ch","#s2h"],{opacity:0,duration:0.35},29.87);
+      gsap.set("#s3 .vx",{x:0});
+      enterCh("#s3ch",30.37);
+      tl.fromTo("#s3ch",{scale:1.0000},{scale:1.0450,duration:18.10,ease:"none"},30.32);
+      tl.to("#s3rev",{width:1246.0,duration:14.48,ease:"none"},30.62);
+      tl.to("#s3bg",{opacity:0,duration:0.3},31.83);
+      tl.to("#s3bg2",{opacity:1,duration:0.3},31.83);
+      tl.to("#s3rev",{opacity:1,duration:0.01},30.22);
+      tl.to(["#s3ch"],{opacity:0,duration:0.35},47.97);
+      gsap.set("#s4 .vx",{x:0});
+      enterCh("#s4ch",48.47);
+      tl.fromTo("#s4ch",{scale:1.0000},{scale:1.0450,duration:22.60,ease:"none"},48.42);
+      gsap.set("#s4k",{opacity:1});
+      tl.to("#s4k1",{opacity:1,duration:0.35},50.73);
+      tl.to(["#s4ch"],{opacity:0,duration:0.35},70.57);
+      gsap.set("#s5 .vx",{x:0});
+      enterCh("#s5ch",71.07);
+      tl.fromTo("#s5ch",{scale:1.0000},{scale:1.0450,duration:16.25,ease:"none"},71.02);
+      gsap.set("#s5k",{opacity:0});
+      tl.to("#s5k",{opacity:1,duration:0.3},71.00);
+      tl.to(["#s5ch"],{opacity:0,duration:0.35},86.82);
+      gsap.set("#s6 .vx",{x:0});
+      enterCh("#s6ch",87.32);
+      tl.fromTo("#s6ch",{scale:1.0000},{scale:1.0450,duration:9.07,ease:"none"},87.27);
+      gsap.set("#s6k",{opacity:1});
+      tl.to("#s6st span",{opacity:1,duration:0.12},89.37);
+      tl.fromTo("#s6st span",{scale:1.9,rotation:-12},{scale:1,rotation:-7,duration:0.38,ease:"back.out(2.2)"},89.37);
+      tl.to(["#s6ch"],{opacity:0,duration:0.35},95.89);
+      gsap.set("#s7 .vx",{x:0});
+      enterCh("#s7ch",96.39);
+      tl.fromTo("#s7ch",{scale:1.0000},{scale:1.0450,duration:11.43,ease:"none"},96.34);
+      gsap.set("#s7k",{opacity:0});
+      tl.to("#s7k",{opacity:1,duration:0.3},96.32);
+      tl.to(["#s7ch"],{opacity:0,duration:0.35},107.32);
+            tl.to("#pdisc",{opacity:1,duration:0.6},87.57);
+      gsap.set("#pbox",{opacity:0});
+      tl.to("#pbox",{opacity:1,duration:0.5},30.27);
+      const pcur = [10049.00,10054.20,10051.00,10053.40,10053.80,10054.60,10053.80,10052.20,10052.20,10052.60,10051.00,10047.40,10047.40,10050.60,10051.80,10053.00,10049.80,10050.60,10049.40,10052.20,10053.00,10053.80,10053.00,10054.60,10056.60,10054.60,10053.80,10054.60,10053.40,10054.60,10051.80,10053.40,10053.80,10053.40,10054.60,10052.60,10054.20,10052.60,10053.00,10053.40,10054.60,10055.00,10056.60,10056.60,10055.80,10057.00,10054.60,10054.20,10054.60,10055.00,10055.40,10060.60,10060.60,10061.80,10061.80,10061.40,10060.20,10061.00,10061.80,10060.60,10060.60,10062.20,10062.20,10065.00,10066.60,10066.20,10068.20,10069.40,10069.80,10067.00,10065.00,10066.20,10065.00,10065.80,10064.60,10064.20,10066.20,10065.80,10069.80,10069.80,10067.40,10068.60,10066.20,10065.80,10065.40,10065.40,10065.40,10064.60,10063.40,10063.00,10062.60,10063.00,10062.20,10061.80,10062.20,10061.80,10062.60,10061.40,10061.80,10062.60,10062.20,10062.20,10063.00,10061.80,10062.20,10062.20,10061.80,10061.40,10061.40,10060.60,10060.60,10061.00,10061.40,10060.60,10059.40,10059.80,10059.40,10060.60,10059.80,10059.80,10064.60,10061.80,10065.00,10063.00,10065.40,10065.40,10063.80,10064.20,10065.00,10064.60,10063.40,10064.20,10063.00,10061.80,10061.00,10060.20,10059.40,10059.80,10059.80,10059.40,10059.40,10058.20,10057.40,10057.80,10056.60,10057.40,10057.40,10057.00,10057.40,10056.60,10056.60,10055.80,10055.40,10055.00,10055.00,10055.80,10057.40,10057.00,10057.80,10058.20,10059.40,10059.00,10057.80,10058.20,10057.40,10057.80,10059.00,10058.60,10059.00,10058.20,10059.40,10059.40,10058.60,10058.20,10058.60,10058.20,10059.40,10058.20,10057.40,10057.00,10057.40,10057.40,10057.00,10055.80,10056.20,10056.60,10057.00,10056.20,10055.80,10055.40,10055.00,10055.00,10055.40,10055.40,10055.80,10055.80,10056.20,10056.60,10057.00,10056.60,10057.40,10058.20,10057.40,10057.80,10058.20,10058.60,10058.20,10058.60,10057.80,10057.00,10056.20,10055.80,10055.80,10055.40,10055.00,10055.40,10056.60,10056.20,10055.80,10056.60,10055.80,10055.80,10055.80,10055.40,10055.40,10055.00,10054.60,10054.60,10054.60,10054.20,10054.20,10053.40,10053.80,10055.00,10055.80,10056.20,10057.00,10057.00,10057.00,10057.40];
+      const pobj = {p:0};
+      tl.to(pobj,{p:1,duration:14.48,ease:"none",onUpdate:()=>{const i=Math.min(pcur.length-1,Math.max(0,Math.floor(pobj.p*(pcur.length-1))));document.getElementById("pnav").textContent=pcur[i].toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}},30.62);
+            tl.to("#fader",{opacity:0.5,duration:0.4},107.22);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

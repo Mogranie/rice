@@ -1,0 +1,75 @@
+{
+  "date": "2026-11-06",
+  "account": {
+    "cash": 9527.0,
+    "position_qty": 400,
+    "position_lots": 4,
+    "latest": 1.326,
+    "nav": 10057.4,
+    "cumulative": 57.4
+  },
+  "prev_session_orders": [
+    {
+      "placed_for": "2026-11-06",
+      "side": "sell",
+      "price": 1.398,
+      "qty": 100,
+      "lots": 1,
+      "status": "unfilled"
+    },
+    {
+      "placed_for": "2026-11-06",
+      "side": "buy",
+      "price": 1.312,
+      "qty": 300,
+      "lots": 3,
+      "status": "filled"
+    },
+    {
+      "placed_for": "2026-11-06",
+      "side": "buy",
+      "price": 1.285,
+      "qty": 300,
+      "lots": 3,
+      "status": "unfilled"
+    }
+  ],
+  "fills_today": [
+    {
+      "date": "2026-11-06",
+      "time": "09:30",
+      "side": "buy",
+      "lots": 3,
+      "order_price": 1.312,
+      "fill_price": 1.295,
+      "qty": 300
+    }
+  ],
+  "next_session_orders": [],
+  "token_expenses": [
+    {
+      "date": "2026-11-03",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-04",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-05",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-06",
+      "amount": 1.0
+    }
+  ],
+  "reconcile": {
+    "start_cash": 10000.0,
+    "cash_from_fills": -469.0,
+    "cash_from_token": -4.0,
+    "expected_cash": 9527.0,
+    "actual_cash": 9527.0,
+    "diff": 0.0
+  }
+}

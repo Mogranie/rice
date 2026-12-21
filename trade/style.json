@@ -1,0 +1,6 @@
+{
+  "max_daily_position_change_pct": 15,
+  "order_size_pct": 5,
+  "max_orders_per_day": 3,
+  "why": "科创50波动大，15%净敞口配合5%小单分三档试错，既能跟趋势又不至于一次看错伤到本金。"
+}

@@ -1,0 +1,7 @@
+改前
+    CHASE_BACK_RATIO = 0.010
+    chase = sold_avg * (1.0 + CHASE_BACK_RATIO)
+    if minutes_left <= TAIL_MINUTES or cur >= chase:
+
+改后
+    if minutes_left <= TAIL_MINUTES:

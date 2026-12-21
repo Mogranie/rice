@@ -1,0 +1,116 @@
+{
+  "bars_last5": [
+    {
+      "date": "2026-11-11",
+      "open": 1.33,
+      "high": 1.377,
+      "low": 1.324,
+      "close": 1.375,
+      "vol": 6857070767.0
+    },
+    {
+      "date": "2026-11-12",
+      "open": 1.373,
+      "high": 1.442,
+      "low": 1.369,
+      "close": 1.381,
+      "vol": 10438016865.0
+    },
+    {
+      "date": "2026-11-13",
+      "open": 1.4,
+      "high": 1.419,
+      "low": 1.343,
+      "close": 1.354,
+      "vol": 8274682139.0
+    },
+    {
+      "date": "2026-11-16",
+      "open": 1.329,
+      "high": 1.34,
+      "low": 1.27,
+      "close": 1.282,
+      "vol": 7882020854.0
+    },
+    {
+      "date": "2026-11-17",
+      "open": 1.276,
+      "high": 1.329,
+      "low": 1.268,
+      "close": 1.294,
+      "vol": 7543351697.0
+    }
+  ],
+  "minute_days": 11,
+  "acct": {
+    "symbol": "588000",
+    "symbol_name": "科创50",
+    "cash": 10034.3,
+    "lots": 0,
+    "lots_yesterday": 4,
+    "lots_open": 4,
+    "sold_today": 4,
+    "last_price": 1.294,
+    "nav": 10034.3,
+    "trading_date": "2026-11-17",
+    "updated": "2026-11-17T18:33:49",
+    "_note": "初始状态：现金 10000 元，零持仓。建仓决策留给接手项目的 LLM。",
+    "costs_paid": 13.0,
+    "cost_deducted_for": "2026-11-17",
+    "avg_cost": null,
+    "cost_last_charge": 1.0,
+    "cost_last_days": 1,
+    "bought_today": 0,
+    "sold_amt_today": 516.4
+  },
+  "current_strategy_src": "def decide(bars, acct):\n    TARGET_DAILY = 0.001\n    COMMISSION_MIN = 0.20\n    SELL_DAY_GAIN = 0.008\n    MIN_T_GAP = 0.005\n    TAIL_MINUTES = 15\n    POS_MAX_NAV = 0.25\n    TREND_UP_RATIO = 1.005\n    MIN_HISTORY = 20\n    session = 1\n    minutes_left = 0\n    clock = acct.get('clock', {})\n    if isinstance(clock, dict):\n        session = clock.get('session', 1)\n        minutes_left = clock.get('minutes_left', 0)\n    cur = acct.get('close', 0)\n    if cur is None or cur <= 0:\n        return []\n    out = []\n    for o in acct.get('open_orders', []):\n        if isinstance(o, dict) and 'id' in o:\n            out.append({'cancel': o['id']})\n    closes = []\n    for b in bars:\n        c = b.get('close', 0) if isinstance(b, dict) else 0\n        if c and c > 0:\n            closes.append(c)\n    if len(closes) >= MIN_HISTORY:\n        ma5 = sum(closes[-5:]) / 5.0\n        ma20 = sum(closes[-20:]) / 20.0\n        trend_up = ma5 > ma20 * TREND_UP_RATIO\n    else:\n        ma5 = cur\n        ma20 = cur\n        trend_up = False\n    prev_close = cur\n    if len(bars) >= 2 and isinstance(bars[-2], dict):\n        prev_close = bars[-2].get('close', cur)\n    if prev_close is None or prev_close <= 0:\n        prev_close = cur\n    intraday = acct.get('intraday', [])\n    today_high = cur\n    today_low = cur\n    if isinstance(intraday, list) and len(intraday) > 0:\n        hs = []\n        ls = []\n        for x in intraday:\n            if isinstance(x, dict):\n                if 'h' in x:\n                    hs.append(x['h'])\n                if 'l' in x:\n                    ls.append(x['l'])\n        if hs:\n            today_high = max(hs)\n        if ls:\n            today_low = min(ls)\n    lots = acct.get('lots', 0)\n    sellable = acct.get('sellable', 0)\n    sold_today = acct.get('sold_today', 0)\n    bought_today = acct.get('bought_today', 0)\n    sold_avg = acct.get('sold_avg_today', 0.0)\n    cash = acct.get('cash', 0.0)\n    nav = acct.get('nav', cash + lots * cur * 100.0)\n    if nav is None or nav <= 0:\n        nav = cash + lots * cur * 100.0\n    target_lots = 0\n    if trend_up:\n        target_lots = int((nav * POS_MAX_NAV) / max(0.001, cur * 100.0))\n        if target_lots < 0:\n            target_lots = 0\n        max_by_cash = int(cash / max(0.001, cur * 100.0))\n        if target_lots > lots + max_by_cash:\n            target_lots = lots + max_by_cash\n    if session == 0:\n        if not trend_up:\n            if lots > 0 and sellable > 0:\n                out.append({'side': 'sell', 'lots': sellable, 'type': 'market'})\n            return out\n        if target_lots > lots and cur <= ma5 * 1.01:\n            buy_lots = target_lots - lots\n            max_by_cash = int(cash / max(0.001, cur * 100.0))\n            if buy_lots > max_by_cash:\n                buy_lots = max_by_cash\n            if buy_lots > 0:\n                out.append({'side': 'buy', 'lots': buy_lots, 'price': round(cur, 3)})\n                return out\n        return out\n    if not trend_up:\n        if lots > 0 and sellable > 0:\n            out.append({'side': 'sell', 'lots': sellable, 'type': 'market'})\n        return out\n    if sold_today == 0 and lots < target_lots and cur <= ma5 * 1.01:\n        buy_lots = target_lots - lots\n        max_by_cash = int(cash / max(0.001, cur * 100.0))\n        if buy_lots > max_by_cash:\n            buy_lots = max_by_cash\n        if buy_lots > 0:\n            out.append({'side': 'buy', 'lots': buy_lots, 'price': round(cur, 3)})\n            return out\n    day_gain = cur / prev_close - 1.0 if prev_close > 0 else 0.0\n    mid = (today_high + today_low) / 2.0\n    if sold_today == 0 and sellable > 0 and day_gain >= SELL_DAY_GAIN and cur >= mid:\n        sell_lots = sellable\n        if sell_lots > lots:\n            sell_lots = lots\n        if sell_lots > 0:\n            out.append({'side': 'sell', 'lots': sell_lots, 'price': round(cur, 3)})\n            return out\n    if sold_today > 0 and sold_avg > 0 and bought_today < sold_today:\n        remaining = sold_today - bought_today\n        max_by_cash = int(cash / max(0.001, cur * 100.0))\n        buy_lots = remaining\n        if buy_lots > max_by_cash:\n            buy_lots = max_by_cash\n        if buy_lots > 0:\n            need = nav * TARGET_DAILY + COMMISSION_MIN\n            gap = need / max(1.0, buy_lots * 100.0)\n            if gap < MIN_T_GAP:\n                gap = MIN_T_GAP\n            target = sold_avg - gap\n            if cur <= target:\n                if minutes_left <= TAIL_MINUTES:\n                    out.append({'side': 'buy', 'lots': buy_lots, 'type': 'market'})\n                else:\n                    out.append({'side': 'buy', 'lots': buy_lots, 'price': round(cur, 3)})\n                return out\n            if minutes_left > TAIL_MINUTES:\n                out.append({'side': 'buy', 'lots': buy_lots, 'price': round(target, 3)})\n                return out\n            out.append({'side': 'buy', 'lots': buy_lots, 'type': 'market'})\n            return out\n    return out\n",
+  "current_backtest": "210 个交易日｜期末 7,606.69 元（-23.93%）｜最大回撤 26.09%｜成交 买 16 / 卖 15｜区间 2026-01-05~2026-11-17（日 K 共 270 根）",
+  "current_intraday": "11 个交易日（2026-11-03~2026-11-17）｜期末 9,833.17 元（-1.67%）｜最大回撤 1.68%｜成交 4 笔（买 2 / 卖 2，3 天）｜事件/日 0.36｜手/日 3.45",
+  "recent_fills": [
+    {
+      "date": "2026-11-13",
+      "m": 126,
+      "time": "13:06",
+      "side": "buy",
+      "lots": 18,
+      "price": 1.366,
+      "src": "m125",
+      "note": "",
+      "limit": 1.366
+    },
+    {
+      "date": "2026-11-16",
+      "m": 31,
+      "time": "10:01",
+      "side": "buy",
+      "lots": 1,
+      "price": 1.299,
+      "src": "m30",
+      "note": "",
+      "limit": 1.299
+    },
+    {
+      "date": "2026-11-16",
+      "m": 206,
+      "time": "14:26",
+      "side": "sell",
+      "lots": 18,
+      "price": 1.274,
+      "src": "m205",
+      "note": "",
+      "limit": null
+    },
+    {
+      "date": "2026-11-17",
+      "m": 6,
+      "time": "09:36",
+      "side": "sell",
+      "lots": 1,
+      "price": 1.291,
+      "src": "m5",
+      "note": "",
+      "limit": null
+    }
+  ],
+  "last_reject": "这次不是\"效果不好\"，是**写法有问题**。请改结构，不要只调参数。\n\n## 1. 每个时钟无条件撤光手里的单 —— 这是错的\n\n`decide()` 现在一进来就把 `open_orders` 全部撤掉，再决定要不要挂新的。\n\n后果：趋势向下的分支是早退的\n\n```python\nif not trend_up:\n    if lots > 0 and sellable > 0:\n        out.append({'side': 'sell', ...})\n    return out          # 不管有没有加东西，直接返回\n```\n\n于是\"手里一张挂在 1.265、等着跌下来买回\"的限价单，会被白白撤掉，然后什么都不挂。\n\n2026-11-17 实盘就是这样：09:40 挂了 1.265 的买回单，09:45 趋势判据转成向下\n（当时可卖 = 0，因为昨天的仓早上已经卖光了），那一格只撤不挂；\n之后 09:45 到 11:00 判据一直是向下（比值 1.0035 → 1.0038，始终没过 1.005），\n她空着 80 分钟，直到 11:05 价格涨到 1.306、比值第一次越过 1.005，才重新挂 1.265。\n\n## 2. 该撤的只有\"这张单已经不需要了\"的那几种\n\n- 价格已经越过挂价，挂着也永远不会成交\n- 想换方向（比如原来挂买、现在要挂卖）\n- 手数变了（目标变了）\n\n**如果这张单她还想留着**（比如\"跌到 1.265 就买回\"），就不要撤——让它继续躺着。\n\n## 3. 撤单应该是分支里的主动决定，不是循环开头的默认动作\n\n要求：每次动作里出现的 `cancel`，都要能说出\"为什么这一张现在不要了\"。\n\n## 自查标准\n\n改完之后，跑一下你自己看：**一天里\"挂了又撤、撤完又什么都不挂\"的次数应该接近 0。**\n如果还有，说明撤单的地方还没改对。"
+}

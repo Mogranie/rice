@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-21",
+  "counts": {
+    "placed": 3,
+    "cancelled": 1,
+    "cancel_miss": 0,
+    "filled": 2,
+    "rejected": 0,
+    "expired": 0
+  },
+  "orders": [
+    {
+      "id": "o1",
+      "at": "09:35",
+      "side": "sell",
+      "lots": 17,
+      "price": null,
+      "type": "market",
+      "outcome": "filled",
+      "closed_at": "09:36",
+      "fill_price": 1.412,
+      "reason": null
+    },
+    {
+      "id": "o2",
+      "at": "09:40",
+      "side": "buy",
+      "lots": 17,
+      "price": 1.404,
+      "type": "limit",
+      "outcome": "cancelled",
+      "closed_at": "14:45",
+      "fill_price": null,
+      "reason": null
+    },
+    {
+      "id": "o3",
+      "at": "14:45",
+      "side": "buy",
+      "lots": 17,
+      "price": null,
+      "type": "market",
+      "outcome": "filled",
+      "closed_at": "14:46",
+      "fill_price": 1.407,
+      "reason": null
+    }
+  ]
+}

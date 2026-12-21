@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-03",
+  "label": "Day 22",
+  "title": "这次真的买到了！，加入战斗！",
+  "beats": 4,
+  "chars": 331,
+  "script_seconds": 66.97,
+  "video_seconds": 67.0,
+  "mean_volume_db": -22.1,
+  "temp": 1.05,
+  "news": {
+    "raw": null,
+    "recall": null,
+    "selected": 0,
+    "prompt_sha": null
+  },
+  "rendered_at": "2026-12-03T15:14:03"
+}

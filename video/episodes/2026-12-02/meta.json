@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-02",
+  "label": "Day 21",
+  "title": "差点就买到了",
+  "beats": 4,
+  "chars": 425,
+  "script_seconds": 85.71,
+  "video_seconds": 85.73,
+  "mean_volume_db": -22.3,
+  "temp": 1.05,
+  "news": {
+    "raw": null,
+    "recall": null,
+    "selected": 0,
+    "prompt_sha": null
+  },
+  "rendered_at": "2026-12-02T15:17:02"
+}

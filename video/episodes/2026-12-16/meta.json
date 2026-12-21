@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-16",
+  "label": "Day 31",
+  "title": "看不到方向，只能做T",
+  "beats": 4,
+  "chars": 667,
+  "script_seconds": 123.39,
+  "video_seconds": 123.4,
+  "mean_volume_db": -22.0,
+  "temp": 1.05,
+  "news": {
+    "raw": null,
+    "recall": null,
+    "selected": 0,
+    "prompt_sha": null
+  },
+  "rendered_at": "2026-12-16T15:16:37"
+}

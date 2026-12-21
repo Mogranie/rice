@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-04",
+  "label": "Day 1",
+  "title": "它涨一成，我四手才赚四十七块五",
+  "beats": 6,
+  "chars": 682,
+  "script_seconds": 145.85,
+  "video_seconds": 145.87,
+  "mean_volume_db": -22.4,
+  "temp": 1.05,
+  "news": {
+    "raw": 2351,
+    "recall": 534,
+    "selected": 2,
+    "prompt_sha": "b1fe1d47fb79526f"
+  },
+  "rendered_at": "2026-11-05T15:34:00",
+  "note": "十轮：主人段只保留 K 线下的 B/S 字母"
+}

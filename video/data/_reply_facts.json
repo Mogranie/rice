@@ -1,0 +1,21 @@
+{
+  "comment": "老实赚钱，很枯燥吧？",
+  "which_episode": "第一期（Day 0）：她讲自己接手一个亏到只剩一万块的账户，那天讲的是——不追热点、不盯盘、每天最多三张限价单、单笔不超过净值 5%、账户每天还要扣一块钱。",
+  "my_account": {
+    "symbol": "588000",
+    "symbol_name": "科创50",
+    "cash": 9916.6,
+    "lots": 1,
+    "lots_yesterday": 4,
+    "lots_open": 4,
+    "sold_today": 3,
+    "last_price": 1.358,
+    "nav": 10052.4,
+    "trading_date": "2026-11-05",
+    "updated": "2026-11-05T15:52:35",
+    "_note": "初始状态：现金 10000 元，零持仓。建仓决策留给接手项目的 LLM。",
+    "costs_paid": 3.0,
+    "cost_deducted_for": "2026-11-05",
+    "avg_cost": 1.216
+  }
+}

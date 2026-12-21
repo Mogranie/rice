@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-02",
+  "market": {
+    "open": 1.243,
+    "high": 1.278,
+    "low": 1.222,
+    "close": 1.26,
+    "prev_close": 1.228,
+    "chg_pct": 2.61,
+    "amount_yi": 166.9,
+    "vwap": 1.2473
+  },
+  "news": [
+    {
+      "time": null,
+      "scope": "domestic",
+      "title": "央行于今日开展了1000亿元证券、基金、保险公司互换便利操作，中标费率为10bp。",
+      "who": "资金面：有没有增量钱进来买ETF",
+      "direction": "偏多"
+    }
+  ],
+  "levels": {
+    "atr14": 0.057,
+    "ma5": 1.291,
+    "ma20": 1.4283,
+    "prev_high": 1.288,
+    "prev_low": 1.225,
+    "close": 1.26
+  },
+  "account": {
+    "lots": 0,
+    "cash": 10000.0,
+    "nav": 10000.0
+  },
+  "yesterday_plan": null,
+  "my_fills": [],
+  "master_fills": [],
+  "note": "今天是接手后的第一个交易日。上一个交易日你没有留下挂单，所以今天早上没有单子挂出去，今天也没有任何成交。"
+}

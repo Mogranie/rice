@@ -1,0 +1,12 @@
+[
+  {
+    "price": 1.454,
+    "lots": 17,
+    "side": "buy",
+    "fill": 1.454,
+    "fill_time": "09:36",
+    "at": "09:35",
+    "closed_at": "09:36",
+    "outcome": "filled"
+  }
+]

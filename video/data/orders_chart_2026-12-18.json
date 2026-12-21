@@ -1,0 +1,22 @@
+[
+  {
+    "price": 1.436,
+    "lots": 8,
+    "side": "sell",
+    "fill": 1.436,
+    "fill_time": "09:51",
+    "at": "09:50",
+    "closed_at": "09:51",
+    "outcome": "filled"
+  },
+  {
+    "price": 1.423,
+    "lots": 8,
+    "side": "buy",
+    "fill": 1.423,
+    "fill_time": "10:40",
+    "at": "09:55",
+    "closed_at": "10:40",
+    "outcome": "filled"
+  }
+]

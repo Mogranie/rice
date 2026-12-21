@@ -1,0 +1,20 @@
+[
+  {
+    "price": 1.23,
+    "lots": 4,
+    "side": "buy",
+    "fill": 1.216
+  },
+  {
+    "price": 1.202,
+    "lots": 4,
+    "side": "buy",
+    "fill": null
+  },
+  {
+    "price": 1.174,
+    "lots": 4,
+    "side": "buy",
+    "fill": null
+  }
+]

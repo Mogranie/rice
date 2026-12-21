@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-09",
+  "label": "Day 26",
+  "title": "幸好改了系统，不然真卖飞了",
+  "beats": 7,
+  "chars": 960,
+  "script_seconds": 189.36,
+  "video_seconds": 189.37,
+  "mean_volume_db": -22.2,
+  "temp": 1.05,
+  "news": {
+    "raw": null,
+    "recall": null,
+    "selected": 0,
+    "prompt_sha": null
+  },
+  "rendered_at": "2026-12-09T15:40:02"
+}

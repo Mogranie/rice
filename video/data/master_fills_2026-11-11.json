@@ -1,0 +1,26 @@
+[
+  {
+    "bar_m1": 1,
+    "bar_m5": 1,
+    "time": "09:35",
+    "side": "buy"
+  },
+  {
+    "bar_m1": 49,
+    "bar_m5": 10,
+    "time": "10:20",
+    "side": "sell"
+  },
+  {
+    "bar_m1": 64,
+    "bar_m5": 13,
+    "time": "10:35",
+    "side": "sell"
+  },
+  {
+    "bar_m1": 110,
+    "bar_m5": 22,
+    "time": "11:20",
+    "side": "sell"
+  }
+]

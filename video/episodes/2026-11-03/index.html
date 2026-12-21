@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/js/gsap.min.js"></script>
+    <style>
+@font-face{font-family:"Deng";src:url("assets/fonts/Deng.ttf") format("truetype");font-weight:400}
+@font-face{font-family:"DengBold";src:url("assets/fonts/Dengb.ttf") format("truetype");font-weight:700}
+:root{--ground:#06080b;--ink:#eaf0f7;--dim:#8b99a8;--accent:#6ea8ff;--up:#ef5c60;--down:#3ebf7f}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--ground)}
+#root{position:relative;width:1920px;height:1080px;overflow:hidden;
+ background:
+  radial-gradient(110% 72% at 50% 24%,rgba(40,72,116,.55) 0%,rgba(14,22,33,0) 62%),
+  repeating-linear-gradient(0deg,rgba(110,168,255,.030) 0 1px,transparent 1px 84px),
+  repeating-linear-gradient(90deg,rgba(110,168,255,.030) 0 1px,transparent 1px 84px),
+  radial-gradient(120% 90% at 50% 42%,#0b1018 0%,#070a0f 62%,#040507 100%);
+ font-family:"Deng",sans-serif;color:var(--ink)}
+.scene{position:absolute;inset:0}
+.num{font-family:Inter,"Deng",sans-serif;font-weight:800;letter-spacing:-0.045em;
+ font-variant-numeric:tabular-nums;line-height:1}
+.ch{position:absolute;bottom:132px;right:96px;height:600px}
+.cap{position:absolute;left:120px;bottom:66px;width:1080px;text-align:left;
+ font-size:38px;line-height:1.5;letter-spacing:0.02em;color:#c7d3df}
+.big{position:absolute;left:0;width:100%;text-align:center;
+ font-family:"DengBold","Deng",sans-serif}
+.label{font-size:30px;letter-spacing:0.36em;color:var(--dim)}
+.vis{position:absolute;left:120px;top:150px}
+</style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="106.68"
+         data-width="1920" data-height="1080">
+
+      <section id="s1" class="clip scene" data-start="0.00" data-duration="7.86" data-track-kind="graphics">
+        <div id="s1d" class="vis" style="top:322px;width:1000px"><div class="label" style="font-size:28px;letter-spacing:0.4em;color:#8492a0">收 盘</div><div class="num" style="font-size:112px;margin-top:16px">2026-11-03</div><div style="margin-top:22px;font-size:40px;color:#c7d3df">收 1.215　-3.57%</div></div>
+        <img id="s1ch" class="ch" src="assets/char/wave.png" alt="" />
+        <div class="cap clip" data-start="0.00" data-duration="7.21">今天十一月三号，收在 1.215，跌 3.57%。我回来了。</div>
+      </section>
+
+      <section id="s2" class="clip scene" data-start="7.86" data-duration="13.84" data-track-kind="graphics">
+        <div id="s2card" class="vis" style="top:240px;width:1024px"><div style="display:flex;align-items:center;gap:18px"><div style="width:6px;height:36px;background:#3ebf7f;border-radius:3px"></div><div style="font-size:28px;letter-spacing:0.2em;color:#8492a0">19:52　·　消 息</div><div style="font-size:28px;color:#3ebf7f;border:1px solid #3ebf7f;border-radius:5px;padding:1px 14px">偏 多</div></div><div style="margin-top:34px;font-size:62px;line-height:1.35;color:#eaf0f7;font-family:'DengBold','Deng',sans-serif">协创数据DDR报价涨30%</div><div style="margin-top:26px;font-size:36px;line-height:1.5;color:#a9b8c8">至少3年；报价涨30%</div><div style="margin-top:38px;display:flex;align-items:baseline;gap:16px"><div style="font-size:28px;letter-spacing:0.14em;color:#5f6d7c">落 在</div><div style="font-size:34px;color:#c7d3df">景气度：半导体/算力的需求端</div></div></div>
+        <img id="s2ch" class="ch" src="assets/char/smug.png" alt="" />
+        <div class="cap clip" data-start="8.36" data-duration="13.30">收盘后协创数据说 DDR 缺得厉害，HBM 吃光了产能，三年涨价趋势不变，报价提三成还被人接了。存储那头的事，我记着。</div>
+      </section>
+
+      <section id="s3" class="clip scene" data-start="21.70" data-duration="9.46" data-track-kind="graphics">
+        <div id="s3card" class="vis" style="top:240px;width:1024px"><div style="display:flex;align-items:center;gap:18px"><div style="width:6px;height:36px;background:#3ebf7f;border-radius:3px"></div><div style="font-size:28px;letter-spacing:0.2em;color:#8492a0">消 息</div><div style="font-size:28px;color:#3ebf7f;border:1px solid #3ebf7f;border-radius:5px;padding:1px 14px">偏 多</div></div><div style="margin-top:34px;font-size:62px;line-height:1.35;color:#eaf0f7;font-family:'DengBold','Deng',sans-serif">央行开展1000亿元互换便利操作</div><div style="margin-top:26px;font-size:36px;line-height:1.5;color:#a9b8c8">1000亿元；中标费率10bp</div><div style="margin-top:38px;display:flex;align-items:baseline;gap:16px"><div style="font-size:28px;letter-spacing:0.14em;color:#5f6d7c">落 在</div><div style="font-size:34px;color:#c7d3df">资金面：有没有增量钱进来买ETF</div></div></div>
+        <img id="s3ch" class="ch" src="assets/char/neutral.png" alt="" />
+        <div class="cap clip" data-start="22.20" data-duration="8.90">白天央行做了一千亿互换便利，费率十个基点。盘中的事，今天没救起来，可钱是真给了。</div>
+      </section>
+
+      <section id="s4" class="clip scene" data-start="31.16" data-duration="13.87" data-track-kind="graphics">
+        <div id="s4card" class="vis" style="top:240px;width:1024px"><div style="display:flex;align-items:center;gap:18px"><div style="width:6px;height:36px;background:#3ebf7f;border-radius:3px"></div><div style="font-size:28px;letter-spacing:0.2em;color:#8492a0">21:46　·　消 息</div><div style="font-size:28px;color:#3ebf7f;border:1px solid #3ebf7f;border-radius:5px;padding:1px 14px">偏 多</div></div><div style="margin-top:34px;font-size:62px;line-height:1.35;color:#eaf0f7;font-family:'DengBold','Deng',sans-serif">高盛上调数据中心容量至273GW</div><div style="margin-top:26px;font-size:36px;line-height:1.5;color:#a9b8c8">2030年；217GW升至273GW；8.5万亿美元</div><div style="margin-top:38px;display:flex;align-items:baseline;gap:16px"><div style="font-size:28px;letter-spacing:0.14em;color:#5f6d7c">落 在</div><div style="font-size:34px;color:#c7d3df">景气度：半导体/算力的需求端</div></div></div>
+        <img id="s4ch" class="ch" src="assets/char/smug.png" alt="" />
+        <div class="cap clip" data-start="31.66" data-duration="13.32">也是收盘后，高盛把 2030 年全球数据中心容量从 217GW 提到 273GW，对应八点五万亿美元开支。这些话明天才算数。</div>
+      </section>
+
+      <section id="s5" class="clip scene" data-start="45.03" data-duration="10.58" data-track-kind="graphics">
+        <div id="s5p" class="vis" style="top:300px;font-size:44px;line-height:1.9;color:#c7d3df"><div class="pl" style="opacity:0">1.23 买 4 手</div><div class="pl" style="opacity:0">1.20 买 4 手</div><div class="pl" style="opacity:0">1.17 买 4 手</div></div>
+        <img id="s5ch" class="ch" src="assets/char/neutral.png" alt="" />
+        <div class="cap clip" data-start="45.53" data-duration="10.03">昨天定的是 1.230、1.202、1.174 各买 4 手，照着前低 1.222 一张一张往下排。</div>
+      </section>
+
+      <section id="s6" class="clip scene" data-start="55.61" data-duration="17.56" data-track-kind="graphics">
+        <img id="s6k" src="assets/prop/kc50_m5_20261103.png" style="position:absolute;left:56px;top:140px;width:1100px" alt="" />
+        <img id="s6ch" class="ch" src="assets/char/annoyed.png" alt="" />
+        <div class="cap clip" data-start="56.11" data-duration="17.02">前两张都动了：九点三十四 1.230 成交，两点零二 1.202 成交；1.174 那张没碰到，今天最低 1.197。现在八手，成本 1.216，现金 9027。</div>
+      </section>
+
+      <section id="s7" class="clip scene" data-start="73.17" data-duration="17.16" data-track-kind="graphics">
+        <div id="s7n" class="num" style="position:absolute;left:120px;top:330px;width:1060px;text-align:center;font-size:140px">224.5 亿</div>
+        <img id="s7ch" class="ch" src="assets/char/tired.png" alt="" />
+        <div class="cap clip" data-start="73.67" data-duration="16.61">今天成交额两百二十多亿，一年多来最大，比昨天多快四成。量这么大价还往下，最低 1.197，尾盘才拉回 1.215。两张都买在往下掉的时候，可价是我自己定的。</div>
+      </section>
+
+      <section id="s8" class="clip scene" data-start="90.33" data-duration="12.00" data-track-kind="graphics">
+        <div id="s8p" class="vis" style="top:300px;font-size:44px;line-height:1.9;color:#c7d3df"><div class="pl" style="opacity:0">1.17 买 4 手</div><div class="pl" style="opacity:0">1.14 买 4 手</div><div class="pl" style="opacity:0">1.25 卖 4 手</div></div>
+        <img id="s8ch" class="ch" src="assets/char/focus.png" alt="" />
+        <div class="cap clip" data-start="90.83" data-duration="11.45">明天：跌破 1.168 买 4 手，是今天最低再往下让半个波动；跌破 1.140 再买 4 手；1.250 到了卖 4 手。</div>
+      </section>
+
+      <section id="s9" class="clip scene" data-start="102.33" data-duration="4.35" data-track-kind="graphics">
+        
+        <img id="s9ch" class="ch" src="assets/char/wave.png" alt="" />
+        <div class="cap clip" data-start="102.83" data-duration="2.40">就这样，我不着急。</div>
+      </section>
+
+      <audio id="a1" data-start="0.60" data-duration="7.06" src="assets/voice/b01.mp3"></audio>
+      <audio id="a2" data-start="8.21" data-duration="13.30" src="assets/voice/b02.mp3"></audio>
+      <audio id="a3" data-start="22.05" data-duration="8.90" src="assets/voice/b03.mp3"></audio>
+      <audio id="a4" data-start="31.51" data-duration="13.32" src="assets/voice/b04.mp3"></audio>
+      <audio id="a5" data-start="45.38" data-duration="10.03" src="assets/voice/b05.mp3"></audio>
+      <audio id="a6" data-start="55.96" data-duration="17.02" src="assets/voice/b06.mp3"></audio>
+      <audio id="a7" data-start="73.52" data-duration="16.61" src="assets/voice/b07.mp3"></audio>
+      <audio id="a8" data-start="90.68" data-duration="11.45" src="assets/voice/b08.mp3"></audio>
+      <audio id="a9" data-start="102.68" data-duration="2.40" src="assets/voice/b09.mp3"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      function enterCh(sel, t) {
+        gsap.set(sel, { opacity: 0, y: 30 });
+        tl.to(sel, { opacity: 1, y: 0, duration: 0.75, ease: "power2.out" }, t);
+      }
+      function buildBars(id) {
+        const box = document.getElementById(id);
+        let s = 12345;
+        const rnd = () => { s = (s * 1103515245 + 12345) % 2147483648; return s / 2147483648; };
+        for (let i = 0; i < 22; i++) {
+          const d = document.createElement("div");
+          const h = Math.round((26 + Math.pow(i / 22, 1.7) * 300) * (0.8 + rnd() * 0.45));
+          d.dataset.h = h;
+          d.style.cssText = "position:absolute;bottom:0;width:26px;background:#6ea8ff;" +
+            "border-radius:2px 2px 0 0;height:0px;left:" + i * 39 + "px;opacity:0";
+          box.appendChild(d);
+        }
+      }
+            gsap.set("#s1ch",{opacity:1});
+      tl.fromTo("#s1ch",{scale:0.975},{scale:1,duration:0.8,ease:"power2.out"},0);
+      tl.fromTo("#s1ch",{scale:1},{scale:1.045,duration:7.86,ease:"none"},0.10);
+      gsap.set("#s1d",{opacity:0,y:16});
+      tl.to("#s1d",{opacity:1,y:0,duration:0.9,ease:"power2.out"},0.25);
+      tl.to(["#s1ch","#s1d"],{opacity:0,duration:0.4},7.41);
+      enterCh("#s2ch",8.01);
+      tl.fromTo("#s2ch",{scale:1},{scale:1.045,duration:13.84,ease:"none"},7.96);
+      gsap.set("#s2card",{opacity:0,y:14});
+      tl.to("#s2card",{opacity:1,y:0,duration:0.9,ease:"power2.out"},8.11);
+      tl.to(["#s2ch","#s2card"],{opacity:0,duration:0.4},21.25);
+      enterCh("#s3ch",21.85);
+      tl.fromTo("#s3ch",{scale:1},{scale:1.045,duration:9.46,ease:"none"},21.80);
+      gsap.set("#s3card",{opacity:0,y:14});
+      tl.to("#s3card",{opacity:1,y:0,duration:0.9,ease:"power2.out"},21.95);
+      tl.to(["#s3ch","#s3card"],{opacity:0,duration:0.4},30.71);
+      enterCh("#s4ch",31.31);
+      tl.fromTo("#s4ch",{scale:1},{scale:1.045,duration:13.87,ease:"none"},31.26);
+      gsap.set("#s4card",{opacity:0,y:14});
+      tl.to("#s4card",{opacity:1,y:0,duration:0.9,ease:"power2.out"},31.41);
+      tl.to(["#s4ch","#s4card"],{opacity:0,duration:0.4},44.58);
+      enterCh("#s5ch",45.18);
+      tl.fromTo("#s5ch",{scale:1},{scale:1.045,duration:10.58,ease:"none"},45.13);
+      [...document.querySelectorAll("#s5p .pl")].forEach((el,i)=>tl.to(el,{opacity:1,duration:0.35},45.38+i*0.5));
+      tl.to(["#s5ch","#s5p"],{opacity:0,duration:0.4},55.16);
+      enterCh("#s6ch",55.76);
+      tl.fromTo("#s6ch",{scale:1},{scale:1.045,duration:17.56,ease:"none"},55.71);
+      gsap.set("#s6k",{opacity:0,x:-24});
+      tl.to("#s6k",{opacity:1,x:0,duration:0.9,ease:"power2.out"},55.86);
+      tl.to(["#s6ch","#s6k"],{opacity:0,duration:0.4},72.72);
+      enterCh("#s7ch",73.32);
+      tl.fromTo("#s7ch",{scale:1},{scale:1.045,duration:17.16,ease:"none"},73.27);
+      gsap.set("#s7n",{opacity:0});
+      tl.to("#s7n",{opacity:1,duration:0.7},73.47);
+      tl.to(["#s7ch","#s7n"],{opacity:0,duration:0.4},89.88);
+      enterCh("#s8ch",90.48);
+      tl.fromTo("#s8ch",{scale:1},{scale:1.045,duration:12.00,ease:"none"},90.43);
+      [...document.querySelectorAll("#s8p .pl")].forEach((el,i)=>tl.to(el,{opacity:1,duration:0.35},90.68+i*0.5));
+      tl.to(["#s8ch","#s8p"],{opacity:0,duration:0.4},101.88);
+      enterCh("#s9ch",102.48);
+      tl.fromTo("#s9ch",{scale:1},{scale:1.045,duration:4.35,ease:"none"},102.43);
+      tl.to(["#s9ch"],{opacity:0,duration:0.4},106.23);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,289 @@
+{
+  "date": "2026-12-21",
+  "account": {
+    "cash": 7578.14,
+    "position_qty": 1700,
+    "position_lots": 17,
+    "latest": 1.408,
+    "nav": 9971.74,
+    "cumulative": -28.26,
+    "today_change": -7.34,
+    "unrealized": 1.7
+  },
+  "orders_today": {
+    "counts": {
+      "placed": 3,
+      "cancelled": 1,
+      "cancel_miss": 0,
+      "filled": 2,
+      "rejected": 0,
+      "expired": 0
+    },
+    "orders": [
+      {
+        "id": "o1",
+        "at": "09:35",
+        "side": "sell",
+        "lots": 17,
+        "price": null,
+        "type": "market",
+        "outcome": "filled",
+        "closed_at": "09:36",
+        "fill_price": 1.412,
+        "reason": null
+      },
+      {
+        "id": "o2",
+        "at": "09:40",
+        "side": "buy",
+        "lots": 17,
+        "price": 1.404,
+        "type": "limit",
+        "outcome": "cancelled",
+        "closed_at": "14:45",
+        "fill_price": null,
+        "reason": null
+      },
+      {
+        "id": "o3",
+        "at": "14:45",
+        "side": "buy",
+        "lots": 17,
+        "price": null,
+        "type": "market",
+        "outcome": "filled",
+        "closed_at": "14:46",
+        "fill_price": 1.407,
+        "reason": null
+      }
+    ]
+  },
+  "prev_session_orders": [],
+  "fills_today": [
+    {
+      "date": "2026-12-21",
+      "time": "09:36",
+      "side": "sell",
+      "lots": 17,
+      "order_price": 1.412,
+      "fill_price": 1.412,
+      "qty": 1700
+    },
+    {
+      "date": "2026-12-21",
+      "time": "14:46",
+      "side": "buy",
+      "lots": 17,
+      "order_price": 1.407,
+      "fill_price": 1.407,
+      "qty": 1700
+    }
+  ],
+  "next_session_orders": [],
+  "token_expenses": [
+    {
+      "date": "2026-11-03",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-04",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-05",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-06",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-07",
+      "amount": 0.5
+    },
+    {
+      "date": "2026-11-08",
+      "amount": 0.5
+    },
+    {
+      "date": "2026-11-09",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-10",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-11",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-12",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-13",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-14",
+      "amount": 0.5
+    },
+    {
+      "date": "2026-11-15",
+      "amount": 0.5
+    },
+    {
+      "date": "2026-11-16",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-17",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-18",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-19",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-20",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-21",
+      "amount": 0.5
+    },
+    {
+      "date": "2026-11-22",
+      "amount": 0.5
+    },
+    {
+      "date": "2026-11-23",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-24",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-25",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-26",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-27",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-11-28",
+      "amount": 0.5
+    },
+    {
+      "date": "2026-11-29",
+      "amount": 0.5
+    },
+    {
+      "date": "2026-11-30",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-12-01",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-12-02",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-12-03",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-12-04",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-12-05",
+      "amount": 0.5
+    },
+    {
+      "date": "2026-12-06",
+      "amount": 0.5
+    },
+    {
+      "date": "2026-12-07",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-12-08",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-12-09",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-12-10",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-12-11",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-12-12",
+      "amount": 0.5
+    },
+    {
+      "date": "2026-12-13",
+      "amount": 0.5
+    },
+    {
+      "date": "2026-12-14",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-12-15",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-12-16",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-12-17",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-12-18",
+      "amount": 1.0
+    },
+    {
+      "date": "2026-12-19",
+      "amount": 0.5
+    },
+    {
+      "date": "2026-12-20",
+      "amount": 0.5
+    },
+    {
+      "date": "2026-12-21",
+      "amount": 1.0
+    }
+  ],
+  "reconcile": {
+    "start_cash": 10000.0,
+    "cash_from_fills": -2379.86,
+    "cash_from_token": -42.0,
+    "expected_cash": 7578.14,
+    "actual_cash": 7578.14,
+    "diff": 0.0
+  }
+}

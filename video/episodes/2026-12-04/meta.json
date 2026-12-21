@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-04",
+  "label": "Day 23",
+  "title": "第一次做T，成功但依旧亏损",
+  "beats": 4,
+  "chars": 429,
+  "script_seconds": 85.28,
+  "video_seconds": 85.3,
+  "mean_volume_db": -22.1,
+  "temp": 1.05,
+  "news": {
+    "raw": null,
+    "recall": null,
+    "selected": 0,
+    "prompt_sha": null
+  },
+  "rendered_at": "2026-12-04T16:18:44"
+}

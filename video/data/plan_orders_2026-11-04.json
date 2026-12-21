@@ -1,0 +1,17 @@
+[
+  {
+    "price": 1.354,
+    "side": "sell",
+    "lots": 3
+  },
+  {
+    "price": 1.278,
+    "side": "buy",
+    "lots": 3
+  },
+  {
+    "price": 1.235,
+    "side": "buy",
+    "lots": 3
+  }
+]

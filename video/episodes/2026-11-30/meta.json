@@ -1,0 +1,18 @@
+{
+  "date": "2026-11-30",
+  "label": "Day 19",
+  "title": "趋势在走好，等回调再入场",
+  "beats": 4,
+  "chars": 294,
+  "script_seconds": 61.02,
+  "video_seconds": 61.03,
+  "mean_volume_db": -21.9,
+  "temp": 1.05,
+  "news": {
+    "raw": null,
+    "recall": null,
+    "selected": 0,
+    "prompt_sha": null
+  },
+  "rendered_at": "2026-11-30T15:41:46"
+}

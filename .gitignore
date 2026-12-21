@@ -1,0 +1,26 @@
+# 大的/可再生的东西不进 git —— 它们能重算，塞进历史只会把仓库撑爆。
+__pycache__/
+*.pyc
+_bak/
+
+# hyperframes 渲染缓存：600+ MB，每次跑都会重建
+video/.hyperframes/
+
+# 素材：背景音乐（358 MB）、每期生成的图（83 MB）、预览音
+video/assets/bgm/
+video/assets/prop/
+video/assets/voice_preview/
+video/assets/voice/
+
+# 生成物
+logs/
+review_materials/
+
+# **成品不进 git**（2026-12-21）：mp4 和封面都是可复现的下游产物。
+# episodes/steps 里要留的是 decisions.json（台词）、script.json、facts.json、meta.json
+# —— 那几 KB 才是不可再生的东西。
+video/episodes/**/*.mp4
+video/episodes/**/*.jpg
+video/episodes/**/*.png
+
+video/renders/
