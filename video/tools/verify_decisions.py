@@ -68,7 +68,10 @@ SETTING = ("模拟", "虚构", "操作层", "被观察", "楚门", "人设",
 # 事实全对，但没有一句话是**她的看法**。观众要听的是她怎么想，不是账本。
 ROLLCALL_FROM = "2026-11-18"
 REFLECTIVE = ("本来", "想", "打算", "以为", "结果", "好在", "可惜", "下次",
-             "不该", "应该", "其实", "白", "后悔", "值得", "这说明", "算是")
+             "不该", "应该", "其实", "白", "后悔", "值得", "这说明", "算是",
+             # 2026-12-22 补：她换了一种说法来讲自己的判断，词面上没撞到上面这些，
+             # 结果被当成"只报流水账"。"靠的是…不是…""代价是…"也是看法。
+             "代价", "靠的是", "看懂", "不如", "宁可", "至少", "不是看懂")
 
 # "他"那段的完成态：不许把猜测写成事实（"他卖了" vs "他可能在那儿卖出"）
 MASTER_DONE = ("买了", "卖了", "出了", "进了", "动了", "出手了", "做了")
@@ -325,16 +328,33 @@ def verify(dec: dict, facts: dict, ledger: dict, date: str) -> list:
     if "master" in seg:
         _n_act = len(ledger.get("master_fills") or []) or len(
             (facts.get("master") or "").split("、")) if facts.get("master") else 1
-        _cap = 100 if _n_act <= 1 else (180 if _n_act <= 3 else 260)
-        add(len(seg["master"]) <= _cap, "V6",
-            f"他那段 {len(seg['master'])} 字，{_n_act} 个动作最多 {_cap} 字"
-            if len(seg["master"]) > _cap else f"他那段长度配得上动作数（{_n_act} 笔）")
+        # **不设长度上限**（2026-12-22）：12-21 起"主人段要用价格行为判位置"，
+        # 100 字装不下"结构 + 他伸手的那个位置 + 你的看法"。和台词一样，
+        # 长度由有没有话说决定。
 
     # ── V6 master：关于他的价格、手数都不许报；不许写成事实 ──
     if has_master:
         t = seg["master"]
         p_hit = PRICE_RE.findall(_ns(t))
-        add(not p_hit, "V6", f"他那段报了价格 {p_hit[:2]}" if p_hit else "他那段没有价格")
+        # **报价位可以，但必须是当天真切出现过的**（2026-12-22）。
+        # 原来一律禁价——那是怕她替他编成交价；可"用价格行为判他这一笔"
+        # 本来就要指位置。改成白名单：只认当日 K 线里真实存在的价。
+        _nums = set()
+        for _r in (facts.get("daily") or [])[-2:]:
+            for _i in (1, 2, 3, 4):
+                try:
+                    _nums.add(f"{float(_r[_i]):.3f}")
+                except Exception:
+                    pass
+        for _r in (facts.get("intraday") or []):
+            for _i in (1, 2, 3, 4):
+                try:
+                    _nums.add(f"{float(_r[_i]):.3f}")
+                except Exception:
+                    pass
+        _bad = [x for x in p_hit if str(x) not in _nums]
+        add(not _bad, "V6",
+            f"他那段报了当天没出现过的价 {_bad[:2]}" if _bad else "他那段没有编价格")
         # 手数：只拦**关于他的**。她自己的仓位（"我倒是还压着四手没动"）是她记账的习惯，
         # 也是这个人物的底色，禁掉反而损失表现力。判断依据是近邻窗口里有没有"他/主人"——
         # 2026-11-06 第一版一刀切，把"我压着四手"判成违规，当场误停了一天。

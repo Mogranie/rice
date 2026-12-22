@@ -2,11 +2,11 @@
   "date": "2026-12-22",
   "label": "Day 35",
   "title": "开盘全抛，紧急避险",
-  "beats": 4,
-  "chars": 752,
-  "script_seconds": 148.23,
-  "video_seconds": 148.23,
-  "mean_volume_db": -22.2,
+  "beats": 5,
+  "chars": 878,
+  "script_seconds": 158.86,
+  "video_seconds": 158.87,
+  "mean_volume_db": -22.3,
   "temp": 1.05,
   "news": {
     "raw": null,
@@ -14,5 +14,5 @@
     "selected": 0,
     "prompt_sha": null
   },
-  "rendered_at": "2026-12-22T15:15:55"
+  "rendered_at": "2026-12-22T15:30:25"
 }
