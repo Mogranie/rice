@@ -1,21 +1,21 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "account": {
-    "cash": 7578.14,
-    "position_qty": 1700,
-    "position_lots": 17,
-    "latest": 1.408,
-    "nav": 9971.74,
-    "cumulative": -28.26,
-    "today_change": -7.34,
-    "unrealized": 1.7
+    "cash": 9958.72,
+    "position_qty": 0,
+    "position_lots": 0,
+    "latest": 1.353,
+    "nav": 9958.72,
+    "cumulative": -41.28,
+    "today_change": -13.02,
+    "unrealized": null
   },
   "orders_today": {
     "counts": {
-      "placed": 3,
-      "cancelled": 1,
+      "placed": 1,
+      "cancelled": 0,
       "cancel_miss": 0,
-      "filled": 2,
+      "filled": 1,
       "rejected": 0,
       "expired": 0
     },
@@ -29,31 +29,7 @@
         "type": "market",
         "outcome": "filled",
         "closed_at": "09:36",
-        "fill_price": 1.412,
-        "reason": null
-      },
-      {
-        "id": "o2",
-        "at": "09:40",
-        "side": "buy",
-        "lots": 17,
-        "price": 1.404,
-        "type": "limit",
-        "outcome": "cancelled",
-        "closed_at": "14:45",
-        "fill_price": null,
-        "reason": null
-      },
-      {
-        "id": "o3",
-        "at": "14:45",
-        "side": "buy",
-        "lots": 17,
-        "price": null,
-        "type": "market",
-        "outcome": "filled",
-        "closed_at": "14:46",
-        "fill_price": 1.407,
+        "fill_price": 1.401,
         "reason": null
       }
     ]
@@ -61,21 +37,12 @@
   "prev_session_orders": [],
   "fills_today": [
     {
-      "date": "2026-12-21",
+      "date": "2026-12-22",
       "time": "09:36",
       "side": "sell",
       "lots": 17,
-      "order_price": 1.412,
-      "fill_price": 1.412,
-      "qty": 1700
-    },
-    {
-      "date": "2026-12-21",
-      "time": "14:46",
-      "side": "buy",
-      "lots": 17,
-      "order_price": 1.407,
-      "fill_price": 1.407,
+      "order_price": 1.401,
+      "fill_price": 1.401,
       "qty": 1700
     }
   ],
@@ -276,14 +243,18 @@
     {
       "date": "2026-12-21",
       "amount": 1.0
+    },
+    {
+      "date": "2026-12-22",
+      "amount": 1.0
     }
   ],
   "reconcile": {
     "start_cash": 10000.0,
-    "cash_from_fills": -2379.86,
-    "cash_from_token": -42.0,
-    "expected_cash": 7578.14,
-    "actual_cash": 7578.14,
+    "cash_from_fills": 1.72,
+    "cash_from_token": -43.0,
+    "expected_cash": 9958.72,
+    "actual_cash": 9958.72,
     "diff": 0.0
   }
 }

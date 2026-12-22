@@ -19,3 +19,4 @@
 {"date": "2026-12-18", "time": "10:40", "side": "buy", "lots": 8, "order_price": 1.423, "fill_price": 1.423, "amount": 1138.4, "fee": 0.1, "lots_after": 17, "cash_after": 7571.88}
 {"date": "2026-12-21", "time": "09:36", "side": "sell", "lots": 17, "order_price": 1.412, "fill_price": 1.412, "amount": 2400.4, "fee": 0.12, "lots_after": 0, "cash_after": 9970.16}
 {"date": "2026-12-21", "time": "14:46", "side": "buy", "lots": 17, "order_price": 1.407, "fill_price": 1.407, "amount": 2391.9, "fee": 0.12, "lots_after": 17, "cash_after": 7578.14}
+{"date": "2026-12-22", "time": "09:36", "side": "sell", "lots": 17, "order_price": 1.401, "fill_price": 1.401, "amount": 2381.7, "fee": 0.12, "lots_after": 0, "cash_after": 9958.72}
