@@ -58,14 +58,15 @@ from intraday_grid import grid, m1_of_m5, time_of   # noqa: E402  两套网格�
 
 sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # 父进程按 utf-8 读
 
-# 期权账本 2026-12 重构后挪进了 option_quant_platform；两个都找一遍，
-# 让它在旧机器/旧盘上也能跑。路径写死过一次就出过这种问题（2026-12-18）。
-_DB_CANDS = [
-    Path(r'D:\deepseek_workspace\invest\option_quant_platform\期权账本\data\positions.db'),
-    Path(r'D:\deepseek_workspace\invest\期权账本\data\positions.db'),
-]
-DB = next((_p for _p in _DB_CANDS if _p.exists()), _DB_CANDS[0])
-OUT = Path(__file__).resolve().parents[1] / 'data'
+# 账本路径统一在 options_db.py 里（2026-12-23）——这里不再自己写一份。
+import sys as _sys
+from pathlib import Path as _Path
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+import options_db as _ODB            # noqa: E402
+
+DB = _ODB.find_db() or _ODB.CANDIDATES[0]
+OUT = _Path(__file__).resolve().parents[1] / "data"
+
 MERGE_MINUTES = 0   # 不合并：他做了什么就是什么
 
 

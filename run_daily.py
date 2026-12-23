@@ -395,16 +395,12 @@ def main() -> None:
 
     # 2f · 主人当天真实成交（期权账本）
     # 换机器时不用改代码：设 DSH_OPTIONS_DB 指过去，没设就用老路径
-    # 期权账本 2026-12 重构后搬进了 option_quant_platform —— 两个候选都找。
-    # 12-18 只改了 master_from_ledger.py，忘了这里还有一份拷贝，
-    # 于是从那天起 run_daily 一直"账本不存在 → 跳过"，主人段就空了。
-    mf_src = Path(os.environ.get("DSH_OPTIONS_DB") or "")
-    if not mf_src.exists():
-        for _c in (Path(r"D:\deepseek_workspace\invest\option_quant_platform\期权账本\data\positions.db"),
-                   Path(r"D:\deepseek_workspace\invest\期权账本\data\positions.db")):
-            if _c.exists():
-                mf_src = _c
-                break
+    # 账本路径只在 video/tools/options_db.py 里写一次（2026-12-23）。
+    # 之前这里和 master_from_ledger.py 各写一份，重构后只改了一处，
+    # 这半边静默地"账本不存在 → 跳过"，主人段空了好几天。
+    sys.path.insert(0, str(TOOLS))
+    import options_db as _ODB                       # noqa: PLC0415
+    mf_src = _ODB.find_db() or _ODB.CANDIDATES[0]
     if mf_src.exists():
         run("取主人成交", [sys.executable, str(TOOLS / "master_from_ledger.py"), "--date", d])
     else:
