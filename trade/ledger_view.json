@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "account": {
-    "cash": 9957.72,
+    "cash": 9956.72,
     "position_qty": 0,
     "position_lots": 0,
-    "latest": 1.317,
-    "nav": 9957.72,
-    "cumulative": -42.28,
+    "latest": 1.336,
+    "nav": 9956.72,
+    "cumulative": -43.28,
     "today_change": -1.0,
     "unrealized": null
   },
@@ -228,14 +228,18 @@
     {
       "date": "2026-12-23",
       "amount": 1.0
+    },
+    {
+      "date": "2026-12-24",
+      "amount": 1.0
     }
   ],
   "reconcile": {
     "start_cash": 10000.0,
     "cash_from_fills": 1.72,
-    "cash_from_token": -44.0,
-    "expected_cash": 9957.72,
-    "actual_cash": 9957.72,
+    "cash_from_token": -45.0,
+    "expected_cash": 9956.72,
+    "actual_cash": 9956.72,
     "diff": 0.0
   }
 }

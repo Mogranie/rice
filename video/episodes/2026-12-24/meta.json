@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-24",
+  "label": "Day 37",
+  "title": "跌了这么久，总该反弹一下，虽然没吃上",
+  "beats": 4,
+  "chars": 573,
+  "script_seconds": 107.36,
+  "video_seconds": 107.37,
+  "mean_volume_db": -22.3,
+  "temp": 1.05,
+  "news": {
+    "raw": null,
+    "recall": null,
+    "selected": 0,
+    "prompt_sha": null
+  },
+  "rendered_at": "2026-12-24T15:14:36"
+}
