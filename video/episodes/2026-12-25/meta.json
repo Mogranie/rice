@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-25",
+  "label": "Day 38",
+  "title": "到底了吗？",
+  "beats": 4,
+  "chars": 468,
+  "script_seconds": 95.0,
+  "video_seconds": 95.0,
+  "mean_volume_db": -22.2,
+  "temp": 1.05,
+  "news": {
+    "raw": null,
+    "recall": null,
+    "selected": 0,
+    "prompt_sha": null
+  },
+  "rendered_at": "2026-12-25T15:15:44"
+}
