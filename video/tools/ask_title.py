@@ -45,9 +45,15 @@ def default_title(date: str) -> str:
 
 def existing_title(date: str) -> str:
     """重跑时沿用上一版标题，别每次重新问一遍。"""
+    # **只认同一天的那份**（2026-12-28 修）。
+    # 原来还有一句 `p = ROOT / "script.json"` 的兜底——那是"今天还没生成过"时
+    # 会去读**上一期**的 script.json，把昨天的标题当成今天的默认值。
+    # 12-28 就这么被填成了 12-25 的「或许快到底了？」。
+    # 同一天重跑时 episodes/<date>/script.json 已经存在，够用了；没有就说明今天没跑过，
+    # 不该给默认标题。
     p = ROOT / "episodes" / date / "script.json"
     if not p.exists():
-        p = ROOT / "script.json"
+        return ""
     try:
         t = str((json.loads(p.read_text(encoding="utf-8-sig")) or {}).get("title") or "")
     except Exception:
