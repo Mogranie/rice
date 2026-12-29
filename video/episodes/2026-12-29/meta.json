@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-29",
+  "label": "Day 40",
+  "title": "似乎在磨底，继续观察",
+  "beats": 4,
+  "chars": 553,
+  "script_seconds": 106.43,
+  "video_seconds": 106.43,
+  "mean_volume_db": -22.1,
+  "temp": 1.05,
+  "news": {
+    "raw": null,
+    "recall": null,
+    "selected": 0,
+    "prompt_sha": null
+  },
+  "rendered_at": "2026-12-29T15:14:45"
+}
