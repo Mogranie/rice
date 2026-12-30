@@ -212,6 +212,14 @@ def draw(df: pd.DataFrame, out_name: str, date: str, marks, fills=None, master_f
     def ym(p):
         return price_bot - (p - pmin) / span * (price_bot - PAD_T * SS)
 
+    # **标的名称**（2026-12-30 用户要求）：正片从头到尾没说过她在炒什么，
+    # 新观众看一眼不知道这是哪只票。画在右上角——那里是留白带，
+    # 不压 K 线、不压价格刻度，也不跟事件标签抢位置。
+    if want_axes:
+        _tl = "科创50ETF 588000"
+        _tw = d.textlength(_tl, font=small)
+        d.text((w - PAD_R * SS - _tw, 10 * SS), _tl, font=small, fill=TICK_TXT)
+
     # 横向参考线 + 左侧价格刻度
     if want_axes:
         for k in range(5):

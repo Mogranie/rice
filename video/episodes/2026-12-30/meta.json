@@ -6,7 +6,7 @@
   "chars": 549,
   "script_seconds": 106.14,
   "video_seconds": 106.17,
-  "mean_volume_db": -22.3,
+  "mean_volume_db": -22.1,
   "temp": 1.05,
   "news": {
     "raw": null,
@@ -14,5 +14,5 @@
     "selected": 0,
     "prompt_sha": null
   },
-  "rendered_at": "2026-12-30T15:20:16"
+  "rendered_at": "2026-12-30T15:42:42"
 }
