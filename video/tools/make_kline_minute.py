@@ -26,6 +26,10 @@ OUT_DIR.mkdir(parents=True, exist_ok=True)
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 SYMBOL = "588000"
+# **标的名称**（2026-12-30）：正片里从没提过她在炒什么，靠图上的角标告诉新观众。
+# 和 SYMBOL 放一起——换标的只改这两行。
+TICKER_NAME = "科创50ETF"
+TICKER_LABEL = f"{TICKER_NAME} {SYMBOL}"
 W, H = 1600, 900
 SS = 2
 PAD_L, PAD_R, PAD_T, PAD_B = 120, 170, 70, 60
@@ -216,9 +220,17 @@ def draw(df: pd.DataFrame, out_name: str, date: str, marks, fills=None, master_f
     # 新观众看一眼不知道这是哪只票。画在右上角——那里是留白带，
     # 不压 K 线、不压价格刻度，也不跟事件标签抢位置。
     if want_axes:
-        _tl = "科创50ETF 588000"
-        _tw = d.textlength(_tl, font=small)
-        d.text((w - PAD_R * SS - _tw, 10 * SS), _tl, font=small, fill=TICK_TXT)
+        # **角标**：原来跟刻度一样大、一样灰，看不清也不显眼。
+        # 现在白字 + 深色底 + 蓝边（和"挂单线"同一个蓝），一眼能认出这是标的。
+        _tf = ImageFont.truetype(str(FONT), 30 * SS)
+        _tw = d.textlength(TICKER_LABEL, font=_tf)
+        _px, _py = 14 * SS, 8 * SS
+        _bx1, _by1 = w - PAD_R * SS, 8 * SS + 30 * SS + _py * 2
+        d.rounded_rectangle([_bx1 - _tw - _px * 2, _by1 - 30 * SS - _py * 2, _bx1, _by1],
+                            radius=10 * SS, fill=(11, 16, 24, 235),
+                            outline=(110, 168, 255, 235), width=SS)
+        d.text((_bx1 - _tw - _px, _by1 - 30 * SS - _py), TICKER_LABEL, font=_tf,
+               fill=(240, 246, 252, 255))
 
     # 横向参考线 + 左侧价格刻度
     if want_axes:

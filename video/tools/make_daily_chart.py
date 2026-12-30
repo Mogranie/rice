@@ -16,6 +16,9 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from make_kline_minute import TICKER_LABEL   # noqa: E402  标的名只写一处
+
 ROOT = Path(__file__).resolve().parents[1]
 RICE = ROOT.parent
 DATA = ROOT / "data"
@@ -159,10 +162,16 @@ def main() -> None:
         d.text((x1, 44 * SS), "今日", font=font, fill=TICK)
         x2 = x1 + d.textlength("今日", font=font) + 16 * SS
         d.text((x2, 50 * SS), f"· 近 {n} 日 {span_chg:+.2f}%", font=small, fill=TICK)
-        # **标的名称**（2026-12-30）：右上角，和分钟图同一个位置、同一个说法
-        _tl = "科创50ETF 588000"
-        _tw = d.textlength(_tl, font=small)
-        d.text((w - PAD_R * SS - _tw, 30 * SS), _tl, font=small, fill=TICK)
+        # **标的角标**（2026-12-30）：和分钟图同一套样式、同一个常量
+        _tf = ImageFont.truetype(str(FONT), 30 * SS)
+        _tw = d.textlength(TICKER_LABEL, font=_tf)
+        _px, _py = 14 * SS, 8 * SS
+        _bx1, _by1 = w - PAD_R * SS, 20 * SS + 30 * SS + _py * 2
+        d.rounded_rectangle([_bx1 - _tw - _px * 2, _by1 - 30 * SS - _py * 2, _bx1, _by1],
+                            radius=10 * SS, fill=(11, 16, 24, 235),
+                            outline=(110, 168, 255, 235), width=SS)
+        d.text((_bx1 - _tw - _px, _by1 - 30 * SS - _py), TICKER_LABEL, font=_tf,
+               fill=(240, 246, 252, 255))
 
     # 她的成本线：讲盘面那拍的落点——"我这一手在哪儿"，和日 K 同一个坐标系
     xr = w - PAD_R * SS          # 绘图区右缘（上面的 x1 被表头用过，不能复用）
