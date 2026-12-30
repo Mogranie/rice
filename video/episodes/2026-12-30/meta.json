@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-30",
+  "label": "Day 41",
+  "title": "下蹲蓄力，还是蓄力下蹲？",
+  "beats": 5,
+  "chars": 549,
+  "script_seconds": 106.14,
+  "video_seconds": 106.17,
+  "mean_volume_db": -22.3,
+  "temp": 1.05,
+  "news": {
+    "raw": null,
+    "recall": null,
+    "selected": 0,
+    "prompt_sha": null
+  },
+  "rendered_at": "2026-12-30T15:20:16"
+}
