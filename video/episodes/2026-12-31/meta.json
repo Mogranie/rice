@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-31",
+  "label": "Day 42",
+  "title": "空仓过元旦",
+  "beats": 5,
+  "chars": 771,
+  "script_seconds": 144.54,
+  "video_seconds": 144.57,
+  "mean_volume_db": -21.9,
+  "temp": 1.05,
+  "news": {
+    "raw": null,
+    "recall": null,
+    "selected": 0,
+    "prompt_sha": null
+  },
+  "rendered_at": "2026-12-31T15:15:57"
+}
